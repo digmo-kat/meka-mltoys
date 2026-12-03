@@ -57,6 +57,14 @@
             "url": "https://www.mltoys.com/products/775-heatsink"
           }
         },
+        "grid_item_MzCA4V": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/triple_delete_phoenix.jpg",
+            "title": "Phoenix & 7R First Gear Delete & Triple 775 Motor Mounting Plates",
+            "url": "shopify://products/phoenixfirst-gear-delete-triple-775-motor-mounting-plates"
+          }
+        },
         "grid_item_Crar7Q": {
           "type": "grid_item",
           "settings": {
@@ -81,12 +89,28 @@
             "url": "https://www.mltoys.com/products/kid-trax-first-gear-delete-dual-775-motor-mounting-plates"
           }
         },
+        "grid_item_P78egC": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/Phoenix_2nd-1.jpg",
+            "title": "Phoenix Steel Second Gear",
+            "url": "shopify://products/phoenix-steel-second-gear-w-2-steel-ball-bearings"
+          }
+        },
         "grid_item_4MC3DY": {
           "type": "grid_item",
           "settings": {
             "image": "shopify://shop_images/solenoid.png",
-            "title": "Heavy Duty Solenoid",
-            "url": "https://www.mltoys.com/products/heavy-duty-solenoid"
+            "title": "TE Racing Solenoid",
+            "url": "shopify://products/te-solenoid"
+          }
+        },
+        "grid_item_E6dqrC": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/solenoid1.jpg",
+            "title": "Chrome Solenoid",
+            "url": "shopify://products/heavy-duty-solenoid"
           }
         },
         "grid_item_CPqEzt": {
@@ -168,23 +192,18 @@
             "title": "36 Volt Conversion Kit * RACE ONLY *",
             "url": "https://www.mltoys.com/products/36-volt-conversion-kit-race-only"
           }
-        },
-        "grid_item_YPC6Uz": {
-          "type": "grid_item",
-          "settings": {
-            "image": "shopify://shop_images/Podium-Banner-2.png",
-            "title": "Power Wheels Podium Banner - Borrow or Buy",
-            "url": "https://www.mltoys.com/products/power-wheels-podium-banner-borrow-or-buy"
-          }
         }
       },
       "block_order": [
         "grid_item_hfwMmK",
         "grid_item_jWCThX",
+        "grid_item_MzCA4V",
         "grid_item_Crar7Q",
         "grid_item_TkDJTP",
         "grid_item_MjHEAz",
+        "grid_item_P78egC",
         "grid_item_4MC3DY",
+        "grid_item_E6dqrC",
         "grid_item_CPqEzt",
         "grid_item_aYBG3W",
         "grid_item_wqQfHG",
@@ -194,8 +213,7 @@
         "grid_item_tinjMb",
         "grid_item_FkXTmD",
         "grid_item_9NpRF9",
-        "grid_item_PqiwrK",
-        "grid_item_YPC6Uz"
+        "grid_item_PqiwrK"
       ],
       "name": "Grid view",
       "settings": {
