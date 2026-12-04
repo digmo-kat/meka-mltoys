@@ -541,7 +541,8 @@
   padding: 14px 14px 16px !important;
   text-align: left !important;
 }
-.vpp #snize_results.snize li.snize-product .snize-overhidden span.snize-title {
+.vpp #snize_results.snize li.snize-product .snize-overhidden span.snize-title,
+.vpp #snize_results.snize #snize-search-results-grid-mode li.snize-product .snize-overhidden span.snize-title {
   order: 1;
   text-align: left !important;
   font-family: var(--vp-font-body) !important;
