@@ -134,7 +134,7 @@
           <span class="vs-step__strip">{% render 'vehicle-rip', position: 'bottom', color: block.settings.rip_color, height: 90 %}</span>
       {%- endcase -%}
 
-      {%- if block.settings.decorations == 'tools' -%}
+      {%- if block.settings.decorations == 'tools' and s_cards.size > 0 -%}
         <div class="vs-deco" aria-hidden="true">
           <img class="vs-deco__light" src="{{ 'sv-icon-carlight.svg' | asset_url }}" alt="" loading="lazy" width="64" height="54">
           <img class="vs-deco__lines" src="{{ 'sfaq-path.svg' | asset_url }}" alt="" loading="lazy" width="371" height="404">
@@ -297,8 +297,10 @@
   #{{ anchor }} .vs-step--bg-light { background: #fafafa; }
   #{{ anchor }} .vs-step--bg-beige { background: var(--vp-beige); }
   #{{ anchor }} .vs-step--rip-edges { padding-top: 120px; padding-bottom: 120px; margin: 24px 0; }
-  #{{ anchor }} .vs-step--rip-strip { padding-top: 104px; padding-bottom: 150px; }
-  #{{ anchor }} .vs-step__strip .vp-rip { bottom: 140px; z-index: 4; }
+  #{{ anchor }} .vs-step--rip-strip { padding-top: 104px; padding-bottom: 230px; }
+  #{{ anchor }} .vs-step__strip .vp-rip { bottom: 110px; z-index: 4; }
+  /* Cards dip into the torn strip (as in the design); the text column stays clear of it. */
+  #{{ anchor }} .vs-step--rip-strip .vs-step__media { margin-bottom: -120px; align-self: start; }
   #{{ anchor }} .vs-step + .vs-step--bg-light,
   #{{ anchor }} .vs-step--bg-light + .vs-step { padding-top: 104px; }
   #{{ anchor }} .vs-step--bg-beige .vp-note { background: #fff; }
