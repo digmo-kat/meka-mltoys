@@ -456,6 +456,7 @@
 .vpp .snize-horizontal-wrapper { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; }
 .vpp .snize-horizontal-right { display: flex !important; align-items: center; gap: 12px; }
 .vpp .snize-horizontal-right > * { float: none !important; margin: 0 !important; }
+.vpp .snize-main-panel-view-mode { display: flex !important; gap: 6px; }
 .vpp .snize-search-results-header,
 .vpp .snize-main-panel-collection-results-found {
   font-size: 13px !important;
