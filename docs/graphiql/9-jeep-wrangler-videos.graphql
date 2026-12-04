@@ -1,0 +1,21 @@
+# Jeep Wrangler videos. The design uses three existing How-to videos:
+#   "Stage II Motor & Gearbox Upgrade", "Stages I to V DIY Motor & Gear Upgrades",
+#   and the Short "Electronic Speed Control on a 24v Jeep".
+# Step A: run HowTos and find those three (or any others you want on the page).
+# Step B: paste their ids into SetJeepVideos, in the order they should show, and run it.
+
+query HowTos {
+  metaobjects(type: "how_to", first: 250, sortKey: "display_name") {
+    nodes { id displayName youtube: field(key: "youtube_url") { value } }
+  }
+}
+
+mutation SetJeepVideos {
+  metafieldsSet(metafields: [{
+    ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "videos", type: "list.metaobject_reference",
+    value: "[\"PASTE_ID_1\", \"PASTE_ID_2\", \"PASTE_ID_3\"]"
+  }]) {
+    metafields { key }
+    userErrors { field message }
+  }
+}

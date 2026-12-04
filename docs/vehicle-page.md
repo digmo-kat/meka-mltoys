@@ -12,6 +12,8 @@ Built from Figma "Product Pages" › PDFv2 (node 45:2205). Template: `templates/
    or `--dry-run` to list what it would create. Token scopes: `write_products`, `write_content`, `read_metaobject_definitions`.
    **Or with the Shopify GraphiQL app** (no token needed): run the files in `docs/graphiql/` in order.
    Regenerate them after changing definitions with `node docs/scripts/vehicle-metafields.mjs --graphql`.
+   Files 7–9 fill the Power Wheels Jeep Wranglers collection with the design content (7: titles, step cards/lists,
+   product labels and descriptions; 8: FAQs; 9: videos). Copy them for other vehicles and swap the ids.
 2. In admin, set each vehicle collection's **Theme template** to `vehicle`.
 3. Fill the collection's metafields. Anything left empty falls back to the theme editor content (the design copy).
 

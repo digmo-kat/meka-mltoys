@@ -1,0 +1,65 @@
+# Jeep Wrangler page content from the Figma design (node 45:10630). Run all three; no variables needed.
+# IDs are already filled in for the live store (ml-toys-store). Safe to re-run: metafieldsSet overwrites.
+# Only the vehicle template reads these fields, so nothing else on the site changes.
+# Run each operation in turn (GraphiQL asks which one when you press Run).
+
+# 1. Collection: Power Wheels Jeep Wranglers (titles, step cards and lists, Step 2 links, other vehicles)
+mutation JeepCollectionContent {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "hero_title", type: "single_line_text_field", value: "Power Wheels Jeep Wrangler Upgraded Parts" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "hero_subtitle", type: "single_line_text_field", value: "How to Make a Power Wheels Jeep Wrangler Better, Faster, and Last Longer" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_1_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/9089515553089\",\"gid://shopify/Product/10348294177089\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_1_products", type: "list.product_reference", value: "[\"gid://shopify/Product/9089515553089\",\"gid://shopify/Product/10348296995137\",\"gid://shopify/Product/9828495589697\",\"gid://shopify/Product/10348294177089\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_2_text", type: "rich_text_field", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"A better battery is the simplest way to get more time between charges. The 12v and 18v SLA Combo Kits both include batteries with over 30% more run time than stock, or you can browse \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-upgrade-batteries\",\"children\":[{\"type\":\"text\",\"value\":\"battery upgrades\"}]},{\"type\":\"text\",\"value\":\" on their own.\"}]},{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Thinking about power tool batteries? On a stock Jeep they usually cut run time to less than half and burn up the motors, gears, and switches. The \"},{\"type\":\"link\",\"url\":\"/products/18-20-volt-lithium-battery-motor-gearbox-combo-pack\",\"children\":[{\"type\":\"text\",\"value\":\"18-20v Lithium Combo Kit\"}]},{\"type\":\"text\",\"value\":\" is built to run them safely.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_2_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/9828495589697\",\"gid://shopify/Product/8845174276417\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/10348296995137\",\"gid://shopify/Product/8845223297345\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259713345\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845216678209\",\"gid://shopify/Product/8845217431873\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "parts_eyebrow", type: "single_line_text_field", value: "Shop the Jeep" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "parts_title", type: "single_line_text_field", value: "All Power Wheels Jeep Wrangler Parts" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "videos_title", type: "single_line_text_field", value: "Power Wheels Jeep Wrangler Videos" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "overview_title", type: "single_line_text_field", value: "Thinking About a Power Wheels Jeep Wrangler?" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "faq_title", type: "single_line_text_field", value: "Power Wheels Jeep Wrangler FAQs" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "related_vehicles", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476260827457\",\"gid://shopify/Collection/478487085377\",\"gid://shopify/Collection/476260598081\",\"gid://shopify/Collection/478487249217\"]" }
+  ]) {
+    metafields { key namespace owner { ... on Product { handle } ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}
+
+# 2. Products used on the page: list descriptions and card tags (shared by every vehicle page)
+mutation JeepProductLabels {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Product/9089515553089", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "About 10% faster. A good first upgrade or a refresh for an older ride-on, and the motors handle 18v when you're ready for more." },
+    { ownerId: "gid://shopify/Product/9089515553089", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Kit" },
+    { ownerId: "gid://shopify/Product/10348296995137", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "About 40% faster, with 4x the off-road torque for thick grass, hills, or a second rider." },
+    { ownerId: "gid://shopify/Product/10348296995137", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Gearbox" },
+    { ownerId: "gid://shopify/Product/9828495589697", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "About 60% faster using your power tool batteries, with a module that protects the motors, gears, and switches." },
+    { ownerId: "gid://shopify/Product/9828495589697", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Combo Kit" },
+    { ownerId: "gid://shopify/Product/10348294177089", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "More than double the stock speed." },
+    { ownerId: "gid://shopify/Product/10348294177089", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Kit" },
+    { ownerId: "gid://shopify/Product/8845223297345", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Increases gear life and makes stops more comfortable." },
+    { ownerId: "gid://shopify/Product/8845223297345", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Electrical" },
+    { ownerId: "gid://shopify/Product/8845174276417", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Battery" },
+    { ownerId: "gid://shopify/Product/8845216678209", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Lights" },
+    { ownerId: "gid://shopify/Product/8845217431873", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Tires" }
+  ]) {
+    metafields { key namespace owner { ... on Product { handle } ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}
+
+# 3. Collections listed in Steps 3 and 4: one-line descriptions (shared by every vehicle page)
+mutation JeepListCollections {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/476259713345", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Stage I through Stage V, from a direct replacement for a stock Jeep to our most durable setup for 24 volts." },
+    { ownerId: "gid://shopify/Collection/476259418433", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "One of the easiest upgrades to install, and it changes the look right away." },
+    { ownerId: "gid://shopify/Collection/476260991297", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Replacements for worn tires and wheels." },
+    { ownerId: "gid://shopify/Collection/476260958529", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Decals to refresh or customize the look." },
+    { ownerId: "gid://shopify/Collection/476259516737", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "More add-ons to make it your own." }
+  ]) {
+    metafields { key namespace owner { ... on Product { handle } ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}

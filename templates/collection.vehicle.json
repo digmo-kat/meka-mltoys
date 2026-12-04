@@ -33,7 +33,7 @@
             "card_size": "lg",
             "label_style": "red",
             "list_style": "stacked",
-            "note": "<p>Add a <strong>Brake Reduction Module</strong> with any speed upgrade.</p>",
+            "note": "<p>Add a <a href=\"/products/brake-reduction-module\" title=\"Brake Reduction Module\"><strong>Brake Reduction Module</strong></a> with any speed upgrade.</p>",
             "show_button": true,
             "layout": "media_left",
             "background": "white",
@@ -69,7 +69,7 @@
             "card_size": "lg",
             "label_style": "dark",
             "list_style": "stacked",
-            "note": "<p>Not sure which stage fits? Read <strong>Staged Motor/Gearboxes Explained</strong>.</p>",
+            "note": "<p>Not sure which stage fits? Read <a href=\"/pages/staged-motor-gearboxes-explained\" title=\"Staged Motor/Gearboxes Explained\"><strong>Staged Motor/Gearboxes Explained</strong></a>.</p>",
             "show_button": true,
             "layout": "media_left",
             "background": "beige",
@@ -171,6 +171,34 @@
     },
     "guides": {
       "type": "vehicle-guides",
+      "blocks": {
+        "guide_buying": {
+          "type": "guide",
+          "settings": {
+            "article": "power-wheels-and-ride-on-toys/best-power-wheels-and-ride-on-toy-brands-for-upgrades-modifications-and-long-term-ownership-2026",
+            "label": "Buying guide"
+          }
+        },
+        "guide_howto": {
+          "type": "guide",
+          "settings": {
+            "article": "power-wheels-and-ride-on-toys/how-hard-is-it-to-upgrade-a-power-wheels-motor",
+            "label": "How-to"
+          }
+        },
+        "guide_troubleshooting": {
+          "type": "guide",
+          "settings": {
+            "article": "power-wheels-and-ride-on-toys/why-is-my-power-wheels-going-slow-how-to-diagnose-and-fix-it",
+            "label": "Troubleshooting"
+          }
+        }
+      },
+      "block_order": [
+        "guide_buying",
+        "guide_howto",
+        "guide_troubleshooting"
+      ],
       "settings": {
         "eyebrow": "Keep Learning",
         "title": "Helpful Guides",
