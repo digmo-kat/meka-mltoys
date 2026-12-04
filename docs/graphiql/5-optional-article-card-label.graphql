@@ -1,0 +1,5 @@
+# Optional: "Card label" on blog posts (guide card tags). Needs the content / online store pages write scope.
+# Or create it in admin: Settings > Custom data > Blog posts > Add definition, custom.card_label, single line text.
+mutation CreateArticleDefinition {
+  article_custom_card_label: metafieldDefinitionCreate(definition: { ownerType: ARTICLE, namespace: "custom", key: "card_label", name: "Card label", type: "single_line_text_field", description: "Small tag on guide cards, e.g. \"How-to\".", pin: true, validations: [] }) { createdDefinition { id namespace key } userErrors { field message code } }
+}

@@ -9,6 +9,7 @@
  *   SHOPIFY_STORE=ml-toys-dev.myshopify.com SHOPIFY_ADMIN_TOKEN=shpat_xxx node docs/scripts/vehicle-metafields.mjs
  *   ... node docs/scripts/vehicle-metafields.mjs --seed=power-wheels-jeep-wrangler
  *   ... node docs/scripts/vehicle-metafields.mjs --dry-run
+ *   node docs/scripts/vehicle-metafields.mjs --graphql   (writes docs/graphiql/*.graphql for the GraphiQL app)
  *
  * Safe to re-run: definitions that already exist are skipped.
  */
@@ -18,8 +19,9 @@ const TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
 const API_VERSION = '2025-01';
 const DRY_RUN = process.argv.includes('--dry-run');
 const SEED_HANDLE = (process.argv.find((a) => a.startsWith('--seed=')) || '').split('=')[1];
+const GRAPHQL_OUT = process.argv.includes('--graphql');
 
-if (!DRY_RUN && (!STORE || !TOKEN)) {
+if (!DRY_RUN && !GRAPHQL_OUT && (!STORE || !TOKEN)) {
   console.error('Set SHOPIFY_STORE and SHOPIFY_ADMIN_TOKEN (or pass --dry-run).');
   process.exit(1);
 }
@@ -50,6 +52,10 @@ const SECTIONS = [
   'FAQs',
   'Other Vehicles',
 ];
+
+// Shopify allows 50 pinned definitions per owner type. Eyebrows and step photos rarely change per vehicle,
+// so they stay unpinned (still editable under "Show all" / Custom data).
+const UNPINNED = /(_eyebrow|^step_\d_image)$/;
 
 // [key, name, type, description, validations?]
 function collectionDefinitions(ids) {
@@ -104,7 +110,7 @@ function collectionDefinitions(ids) {
     ]);
   }
   return defs.map(([key, name, type, description, validations = []]) => ({
-    ownerType: 'COLLECTION', namespace: 'vehicle', key, name, type, description, validations, pin: true,
+    ownerType: 'COLLECTION', namespace: 'vehicle', key, name, type, description, validations, pin: !UNPINNED.test(key),
   }));
 }
 
@@ -181,7 +187,84 @@ async function seed(handle) {
   console.log(`Seeded ${metafields.length} fields on "${coll.title}". Also set its theme template to "vehicle".`);
 }
 
+// ── GraphiQL output: same definitions as literal mutations, one aliased field per definition ──
+function gqlLiteral(value) {
+  if (Array.isArray(value)) return `[${value.map(gqlLiteral).join(', ')}]`;
+  if (value && typeof value === 'object') {
+    if (value.$enum) return value.$enum;
+    if (value.$var) return value.$var;
+    return `{ ${Object.entries(value).map(([k, v]) => `${k}: ${gqlLiteral(v)}`).join(', ')} }`;
+  }
+  return JSON.stringify(value);
+}
+
+async function writeGraphql() {
+  const { mkdir, writeFile } = await import('node:fs/promises');
+  const { dirname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const outDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'graphiql');
+  await mkdir(outDir, { recursive: true });
+
+  const selection = '{ createdDefinition { id namespace key } userErrors { field message code } }';
+  const toInput = (def) => ({
+    ...def,
+    ownerType: { $enum: def.ownerType },
+    validations: (def.validations || []).map((v) =>
+      v.value === '$howTo' || v.value === '$faq' ? { name: v.name, value: { $var: v.value } } : v,
+    ),
+  });
+  const mutation = (name, vars, defs) => [
+    `mutation ${name}${vars} {`,
+    ...defs.map((def) => `  ${def.ownerType.toLowerCase()}_${def.namespace}_${def.key}: metafieldDefinitionCreate(definition: ${gqlLiteral(toInput(def))}) ${selection}`),
+    '}',
+    '',
+  ].join('\n');
+
+  const collectionDefs = collectionDefinitions({ howTo: '$howTo', faq: '$faq' });
+  const files = {
+    '1-find-metaobject-types.graphql': [
+      '# Run first. Copy the two metaobject_definition_id values (how_tos and faqs) into the',
+      '# Variables panel for step 2 as {"howTo": "gid://…", "faq": "gid://…"}.',
+      '{',
+      '  metafieldDefinitions(first: 100, ownerType: PRODUCT, namespace: "custom") {',
+      '    nodes { key name type { name } validations { name value } }',
+      '  }',
+      '}',
+      '',
+    ].join('\n'),
+    '2-create-collection-definitions.graphql':
+      '# Creates the vehicle.* collection metafields (pinned in page order). Needs the Variables from step 1.\n' +
+      '# Already-existing definitions come back with a TAKEN userError and are left alone.\n' +
+      mutation('CreateVehicleDefinitions', '($howTo: String!, $faq: String!)', collectionDefs),
+    '3-create-shared-definitions.graphql':
+      '# Product and collection "Short description" / "Card label" fields.\n' +
+      mutation('CreateSharedDefinitions', '', OTHER_DEFINITIONS.filter((d) => d.ownerType !== 'ARTICLE')),
+    '5-optional-article-card-label.graphql':
+      '# Optional: "Card label" on blog posts (guide card tags). Needs the content / online store pages write scope.\n' +
+      '# Or create it in admin: Settings > Custom data > Blog posts > Add definition, custom.card_label, single line text.\n' +
+      mutation('CreateArticleDefinition', '', OTHER_DEFINITIONS.filter((d) => d.ownerType === 'ARTICLE')),
+    '4-seed-jeep-wrangler.graphql': [
+      '# Optional. Fills one collection with the Jeep Wrangler copy from the design.',
+      '# Variables: {"collectionId": "gid://shopify/Collection/123"}  (find it with the query at the bottom)',
+      'mutation SeedJeepWrangler($collectionId: ID!) {',
+      `  metafieldsSet(metafields: ${gqlLiteral(SEED.map(([key, type, value]) => ({ ownerId: { $var: '$collectionId' }, namespace: 'vehicle', key, type, value })))}) {`,
+      '    metafields { key }',
+      '    userErrors { field message }',
+      '  }',
+      '}',
+      '',
+      '# query FindCollection { collections(first: 5, query: "title:*Wrangler*") { nodes { id title handle } } }',
+      '',
+    ].join('\n'),
+  };
+  for (const [name, body] of Object.entries(files)) {
+    await writeFile(join(outDir, name), body);
+    console.log(`wrote docs/graphiql/${name}`);
+  }
+}
+
 async function main() {
+  if (GRAPHQL_OUT) return writeGraphql();
   const ids = DRY_RUN ? { howTo: 'gid://shopify/MetaobjectDefinition/HOW_TO', faq: 'gid://shopify/MetaobjectDefinition/FAQ' } : await metaobjectIds();
   if (!ids.howTo) console.warn('! No product custom.how_tos definition found: skipping vehicle.videos.');
   if (!ids.faq) console.warn('! No product custom.faqs definition found: skipping vehicle.faqs.');

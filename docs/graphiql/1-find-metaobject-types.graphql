@@ -1,0 +1,7 @@
+# Run first. Copy the two metaobject_definition_id values (how_tos and faqs) into the
+# Variables panel for step 2 as {"howTo": "gid://…", "faq": "gid://…"}.
+{
+  metafieldDefinitions(first: 100, ownerType: PRODUCT, namespace: "custom") {
+    nodes { key name type { name } validations { name value } }
+  }
+}

@@ -1,0 +1,6 @@
+# Product and collection "Short description" / "Card label" fields.
+mutation CreateSharedDefinitions {
+  product_custom_short_description: metafieldDefinitionCreate(definition: { ownerType: PRODUCT, namespace: "custom", key: "short_description", name: "Short description", type: "multi_line_text_field", description: "One or two sentences for vehicle page link lists.", pin: true, validations: [] }) { createdDefinition { id namespace key } userErrors { field message code } }
+  product_custom_card_label: metafieldDefinitionCreate(definition: { ownerType: PRODUCT, namespace: "custom", key: "card_label", name: "Card label", type: "single_line_text_field", description: "Small tag on vehicle page cards, e.g. \"Combo kit\". Defaults to the product type.", pin: true, validations: [] }) { createdDefinition { id namespace key } userErrors { field message code } }
+  collection_custom_short_description: metafieldDefinitionCreate(definition: { ownerType: COLLECTION, namespace: "custom", key: "short_description", name: "Short description", type: "multi_line_text_field", description: "One line for vehicle page link lists.", pin: true, validations: [] }) { createdDefinition { id namespace key } userErrors { field message code } }
+}

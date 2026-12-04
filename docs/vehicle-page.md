@@ -10,6 +10,8 @@ Built from Figma "Product Pages" › PDFv2 (node 45:2205). Template: `templates/
    ```
    Add `--seed=<collection-handle>` to fill one collection with the Jeep Wrangler copy from the design,
    or `--dry-run` to list what it would create. Token scopes: `write_products`, `write_content`, `read_metaobject_definitions`.
+   **Or with the Shopify GraphiQL app** (no token needed): run the files in `docs/graphiql/` in order.
+   Regenerate them after changing definitions with `node docs/scripts/vehicle-metafields.mjs --graphql`.
 2. In admin, set each vehicle collection's **Theme template** to `vehicle`.
 3. Fill the collection's metafields. Anything left empty falls back to the theme editor content (the design copy).
 
