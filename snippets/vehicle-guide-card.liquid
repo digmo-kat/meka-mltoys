@@ -1,0 +1,33 @@
+{%- comment -%}
+  Article card for the Vehicle guides section.
+  Accepts:
+  - article: {Object} Article
+  - label: {String} Label pill (optional, falls back to the article's custom.card_label metafield)
+  - read_more: {String} Link label
+  - attrs: {String} block.shopify_attributes (optional)
+{%- endcomment -%}
+{%- liquid
+  assign card_label = label | default: article.metafields.custom.card_label.value
+  assign excerpt = article.excerpt | strip_html | strip
+  if excerpt == blank
+    assign excerpt = article.content | strip_html | truncatewords: 16
+  else
+    assign excerpt = excerpt | truncatewords: 20
+  endif
+-%}
+<a href="{{ article.url }}" class="vp-card vg-card" {{ attrs }}>
+  <div class="vp-card__media">
+    {%- if card_label != blank -%}<span class="vp-card__label">{{ card_label | escape }}</span>{%- endif -%}
+    {%- if article.image != blank -%}
+      {%- assign img_alt = article.image.alt | default: article.title -%}
+      {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 600, 900', alt: img_alt }}
+    {%- else -%}
+      {{ 'blog-apparel-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="vg-card__body">
+    <h3 class="vg-card__title">{{ article.title }}</h3>
+    {%- if excerpt != blank -%}<p class="vg-card__excerpt">{{ excerpt }}</p>{%- endif -%}
+    <span class="vg-card__more">{{ read_more | default: 'Read the guide' }} {% render 'vehicle-icon', name: 'arrow-right' %}</span>
+  </div>
+</a>

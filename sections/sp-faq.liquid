@@ -1,25 +1,66 @@
-<div id="sfaq-{{ section.id }}" class="sfaq-wrap">
+{%- liquid
+  comment
+    Optional metafield FAQs: on a collection, vehicle.faqs; on a product, custom.faqs
+    (lists of the FAQ metaobject with question / answer fields).
+  endcomment
+  assign vmf = collection.metafields.vehicle
+  assign coll_title = collection.title | default: product.title
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign mf_faqs = nil
+  if section.settings.faq_source == 'metafield_first'
+    if template.name == 'product'
+      assign mf_faqs = product.metafields.custom.faqs.value
+    elsif collection != blank
+      assign mf_faqs = vmf.faqs.value
+    endif
+  endif
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+
+  assign sfaq_hidden = false
+  if template.name == 'collection' and vmf.hidden_sections.value contains 'FAQs'
+    assign sfaq_hidden = true
+  endif
+  if section.settings.faq_source == 'metafield_first' and mf_faqs == blank and faq_blocks.size == 0
+    assign sfaq_hidden = true
+  endif
+
+  assign headline = vmf.faq_title.value | default: section.settings.headline
+  if coll_title != blank
+    assign headline = headline | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  endif
+-%}
+
+{%- unless sfaq_hidden -%}
+<div id="sfaq-{{ section.id }}" class="sfaq-wrap sfaq-wrap--{{ section.settings.layout | default: 'stacked' }} sfaq-wrap--open-{{ section.settings.open_style | default: 'flat' }}">
 
   {%- if section.settings.show_top_rip -%}
     <span class="sfaq-rip sfaq-rip--top">
-      <img src="{{ 'sfaq-rip-top.svg' | asset_url }}" alt="" loading="lazy">
+      <img width="1846" height="181" src="{{ 'sfaq-rip-top.svg' | asset_url }}" alt="" loading="lazy">
     </span>
   {%- endif -%}
 
   <div class="sfaq-inner">
 
     {%- comment -%} ── Decorative path (top right) ── {%- endcomment -%}
-    <div class="sfaq-path" aria-hidden="true">
-      <img src="{{ 'sfaq-path.svg' | asset_url }}" alt="" loading="lazy">
-    </div>
+    {%- if section.settings.show_path -%}
+      <div class="sfaq-path" aria-hidden="true">
+        <img width="371" height="404" src="{{ 'sfaq-path.svg' | asset_url }}" alt="" loading="lazy">
+      </div>
+    {%- endif -%}
+    {%- if section.settings.show_tire_track -%}
+      <div class="sfaq-track" aria-hidden="true">
+        <img width="2001" height="359" src="{{ 'sf-tire-track.svg' | asset_url }}" alt="" loading="lazy">
+      </div>
+    {%- endif -%}
 
     {%- comment -%} ── Left column: Head ── {%- endcomment -%}
     <div class="sfaq-head">
       {%- if section.settings.eyebrow != blank -%}
         <p class="sfaq-eyebrow">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
-      {%- if section.settings.headline != blank -%}
-        <h2 class="sfaq-headline">{{ section.settings.headline }}</h2>
+      {%- if headline != blank -%}
+        <h2 class="sfaq-headline">{{ headline }}</h2>
       {%- endif -%}
       {%- if section.settings.blurb != blank -%}
         <p class="sfaq-blurb">{{ section.settings.blurb }}</p>
@@ -28,26 +69,50 @@
         <a href="{{ section.settings.cta_url | default: '#' }}" class="sfaq-btn">
           {{ section.settings.cta_label }}
           {%- if section.settings.cta_show_arrow -%}
-            <img src="{{ 'sfaq-arrow.svg' | asset_url }}" alt="" class="sfaq-btn__arrow" aria-hidden="true" loading="lazy">
+            <img width="10" height="10" src="{{ 'sfaq-arrow.svg' | asset_url }}" alt="" class="sfaq-btn__arrow" aria-hidden="true" loading="lazy">
           {%- endif -%}
         </a>
       {%- endif -%}
     </div>
 
     {%- comment -%} ── Right column: Accordion ── {%- endcomment -%}
-    {%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
-    {%- if faq_blocks.size > 0 -%}
+    {%- if mf_faqs != blank -%}
+      <div class="sfaq-list">
+        {%- for entry in mf_faqs -%}
+          {%- assign q_text = entry.question.value | default: entry.question -%}
+          <details class="sfaq-item"{% if forloop.first and section.settings.open_first %} open{% endif %}>
+            <summary class="sfaq-item__header">
+              <span class="sfaq-item__question">{{ q_text }}</span>
+              <span class="sfaq-item__toggle" aria-hidden="true">
+                <span class="sfaq-item__toggle-open">
+                  <img width="18" height="18" src="{{ 'sfaq-plus.svg' | asset_url }}" alt="" loading="lazy">
+                </span>
+                <span class="sfaq-item__toggle-close">
+                  <img width="18" height="18" src="{{ 'sfaq-minus.svg' | asset_url }}" alt="" loading="lazy">
+                </span>
+              </span>
+            </summary>
+            {%- if entry.answer != blank -%}
+              <div class="sfaq-item__body">
+                <div class="sfaq-item__divider"></div>
+                <div class="sfaq-item__answer">{{ entry.answer | metafield_tag }}</div>
+              </div>
+            {%- endif -%}
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- elsif faq_blocks.size > 0 -%}
       <div class="sfaq-list">
         {%- for block in faq_blocks -%}
-          <details class="sfaq-item" {{ block.shopify_attributes }}>
+          <details class="sfaq-item"{% if forloop.first and section.settings.open_first %} open{% endif %} {{ block.shopify_attributes }}>
             <summary class="sfaq-item__header">
               <span class="sfaq-item__question">{{ block.settings.question }}</span>
               <span class="sfaq-item__toggle" aria-hidden="true">
                 <span class="sfaq-item__toggle-open">
-                  <img src="{{ 'sfaq-plus.svg' | asset_url }}" alt="" loading="lazy">
+                  <img width="18" height="18" src="{{ 'sfaq-plus.svg' | asset_url }}" alt="" loading="lazy">
                 </span>
                 <span class="sfaq-item__toggle-close">
-                  <img src="{{ 'sfaq-minus.svg' | asset_url }}" alt="" loading="lazy">
+                  <img width="18" height="18" src="{{ 'sfaq-minus.svg' | asset_url }}" alt="" loading="lazy">
                 </span>
               </span>
             </summary>
@@ -66,7 +131,7 @@
 
   {%- if section.settings.show_bottom_rip -%}
     <span class="sfaq-rip sfaq-rip--bottom">
-      <img src="{{ 'sfaq-rip-bottom.svg' | asset_url }}" alt="" loading="lazy">
+      <img width="1846" height="181" src="{{ 'sfaq-rip-bottom.svg' | asset_url }}" alt="" loading="lazy">
     </span>
   {%- endif -%}
 
@@ -78,7 +143,7 @@
   /* ── Wrapper ── */
   #sfaq-{{ section.id }} {
     position: relative;
-    background: #f0f0f0;
+    background: {{ section.settings.background_color | default: '#f0f0f0' }};
     overflow: hidden;
   }
 
@@ -162,6 +227,7 @@
   }
   @media (max-width: 989px) {
     .sfaq-path { display: none; }
+    .sfaq-track { width: 120%; height: 140px; opacity: 0.08; }
   }
 
   /* ── Head ── */
@@ -179,7 +245,7 @@
     font-size: 14px;
     letter-spacing: 2.52px;
     text-transform: uppercase;
-    color: #001429;
+    color: {{ section.settings.eyebrow_color | default: '#001429' }};
     margin: 0;
   }
   .sfaq-headline {
@@ -250,10 +316,44 @@
   }
 
   /* ── FAQ Item (open) ── */
-  .sfaq-item[open] {
-    background: #e0e0e0;
+  #sfaq-{{ section.id }} .sfaq-item[open] {
+    background: {{ section.settings.open_background | default: '#e0e0e0' }};
     border-color: transparent;
     box-shadow: none;
+  }
+  #sfaq-{{ section.id }}.sfaq-wrap--open-outlined .sfaq-item[open] {
+    border-color: #001429;
+    box-shadow: -2px 4px 0px 0px #001429;
+  }
+  .sfaq-blurb a { color: #e11d2a; text-decoration: underline; text-underline-offset: 2px; }
+  .sfaq-item__answer p { margin: 0 0 0.8em; }
+  .sfaq-item__answer p:last-child { margin-bottom: 0; }
+
+  /* ── Tire track decoration ── */
+  .sfaq-track {
+    position: absolute;
+    left: -14%;
+    bottom: -4%;
+    width: 70%;
+    height: 220px;
+    transform: rotate(52deg);
+    transform-origin: left bottom;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sfaq-track img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── Split layout: head left, questions right ── */
+  @media (min-width: 990px) {
+    #sfaq-{{ section.id }}.sfaq-wrap--split .sfaq-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
+      padding-top: 110px;
+      padding-bottom: 120px;
+    }
+    #sfaq-{{ section.id }}.sfaq-wrap--split .sfaq-head { position: sticky; top: 120px; }
   }
 
   /* ── Summary / Header ── */
@@ -344,6 +444,8 @@
   }
 </style>
 
+{%- endunless -%}
+
 {% schema %}
 {
   "name": "FAQ",
@@ -352,12 +454,51 @@
   "settings": [
     { "type": "header",   "content": "Head" },
     { "type": "text",     "id": "eyebrow",        "label": "Eyebrow",        "default": "STILL WONDERING?" },
-    { "type": "text",     "id": "headline",       "label": "Headline",       "default": "Every Answer You Need." },
+    { "type": "text",     "id": "headline",       "label": "Headline",       "default": "Every Answer You Need.", "info": "On collections, vehicle.faq_title overrides this. [collection] / [vehicle] tokens work on collection and product pages." },
     { "type": "textarea", "id": "blurb",          "label": "Support blurb",  "default": "Can't find what you're looking for? Email us at support@mltoys.com — a real human writes back, fast." },
     { "type": "header",   "content": "CTA Button" },
     { "type": "text",     "id": "cta_label",      "label": "Button label",   "default": "Email ML Toys" },
     { "type": "url",      "id": "cta_url",        "label": "Button URL" },
     { "type": "checkbox", "id": "cta_show_arrow", "label": "Show arrow",     "default": true },
+    { "type": "header",   "content": "FAQ source" },
+    {
+      "type": "select",
+      "id": "faq_source",
+      "label": "Questions",
+      "options": [
+        { "value": "blocks", "label": "FAQ Item blocks" },
+        { "value": "metafield_first", "label": "Metafield, then blocks" }
+      ],
+      "default": "blocks",
+      "info": "Metafield: vehicle.faqs on collections, custom.faqs on products. With this option the section hides when there are no questions."
+    },
+    { "type": "checkbox", "id": "open_first", "label": "Open first question", "default": false },
+    { "type": "header",   "content": "Layout and colours" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "stacked", "label": "Stacked" },
+        { "value": "split", "label": "Heading left, questions right" }
+      ],
+      "default": "stacked"
+    },
+    { "type": "color",    "id": "background_color", "label": "Background",        "default": "#f0f0f0" },
+    { "type": "color",    "id": "eyebrow_color",    "label": "Eyebrow colour",    "default": "#001429" },
+    { "type": "color",    "id": "open_background",  "label": "Open question background", "default": "#e0e0e0" },
+    {
+      "type": "select",
+      "id": "open_style",
+      "label": "Open question style",
+      "options": [
+        { "value": "flat", "label": "Flat" },
+        { "value": "outlined", "label": "Keep outline" }
+      ],
+      "default": "flat"
+    },
+    { "type": "checkbox", "id": "show_path",        "label": "Show line sketch (top right)", "default": true },
+    { "type": "checkbox", "id": "show_tire_track",  "label": "Show tire track",    "default": false },
     { "type": "header",   "content": "Ripped paper edges" },
     { "type": "checkbox", "id": "show_top_rip",    "label": "Show top rip",               "default": true },
     { "type": "color",    "id": "top_rip_bg",      "label": "Top rip — background color", "default": "#ffffff", "info": "Match to the section directly above." },

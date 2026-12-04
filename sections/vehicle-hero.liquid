@@ -1,0 +1,272 @@
+{%- comment -%}
+  Vehicle landing page: hero.
+  Content order of precedence: collection metafield (vehicle.*) → section setting.
+  [collection] = collection title, [vehicle] = vehicle.short_name metafield (falls back to collection title).
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign coll_title = collection.title | default: 'Power Wheels Jeep Wrangler'
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign title = vmf.hero_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign subtitle = vmf.hero_subtitle.value | default: section.settings.subtitle | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+
+  assign hero_image = vmf.hero_image.value | default: collection.image | default: section.settings.image
+  assign bg_image = section.settings.background_image
+-%}
+
+{%- unless hidden contains 'Hero' -%}
+<div id="vh-{{ section.id }}" class="vp vh{% if hero_image == blank %} vh--no-image{% endif %}">
+  <div class="vh__bg" aria-hidden="true">
+    {%- if bg_image != blank -%}
+      {{ bg_image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '100vw', widths: '750, 1100, 1500, 2000', alt: '' }}
+    {%- else -%}
+      <img src="{{ 'vehicle-mist-bg.jpg' | asset_url }}" alt="" width="1754" height="897" loading="eager">
+    {%- endif -%}
+  </div>
+  {%- if section.settings.show_accent -%}
+    <div class="vh__accent" aria-hidden="true"></div>
+  {%- endif -%}
+  {%- if section.settings.show_tire_track -%}
+    <img class="vh__track" src="{{ 'sf-tire-track.svg' | asset_url }}" alt="" aria-hidden="true" loading="lazy" width="2001" height="359">
+  {%- endif -%}
+
+  {%- if hero_image != blank -%}
+    <div class="vh__media vh__media--{{ section.settings.image_fit }}">
+      {{
+        hero_image
+        | image_url: width: 1800
+        | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 65vw, 100vw', widths: '600, 900, 1200, 1500, 1800', alt: coll_title
+      }}
+      {%- if section.settings.show_rip -%}
+        <span class="vh__media-rip">{% render 'vehicle-rip', position: 'bottom', color: '#eef0f3' %}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="vp-container vh__inner">
+    <div class="vh__content">
+      {%- if section.settings.show_breadcrumbs -%}
+        <nav class="vh__crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            {%- if section.settings.parent_label != blank -%}
+              <li>
+                {%- if section.settings.parent_url != blank -%}
+                  <a href="{{ section.settings.parent_url }}">{{ section.settings.parent_label | escape }}</a>
+                {%- else -%}
+                  {{ section.settings.parent_label | escape }}
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+            <li aria-current="page">{{ coll_title }}</li>
+          </ol>
+        </nav>
+      {%- endif -%}
+
+      <h1 class="vp-h1 vh__title">{{ title }}</h1>
+
+      {%- if subtitle != blank -%}
+        <p class="vh__subtitle">{{ subtitle }}</p>
+      {%- endif -%}
+
+      <div class="vp-body vh__text">
+        {%- if vmf.hero_text != blank -%}
+          {{ vmf.hero_text | metafield_tag }}
+        {%- elsif section.settings.use_description and collection.description != blank -%}
+          {{ collection.description }}
+        {%- else -%}
+          {{ section.settings.text | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+        <div class="vh__buttons">
+          {%- if section.settings.button_1_label != blank -%}
+            <a href="{{ section.settings.button_1_link | default: '#where-to-start' }}" class="vp-btn vp-btn--red">
+              {{ section.settings.button_1_label | escape }}
+              {% render 'vehicle-icon', name: 'arrow-down' %}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a href="{{ section.settings.button_2_link | default: '#all-parts' }}" class="vp-btn vp-btn--white">
+              {{ section.settings.button_2_label | escape }}
+              {% render 'vehicle-icon', name: 'arrow-down' %}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_rip -%}
+    <span class="vh__rip">{% render 'vehicle-rip', position: 'bottom', color: '#ffffff', height: 72 %}</span>
+  {%- endif -%}
+</div>
+
+<style>
+  #vh-{{ section.id }} {
+    background: linear-gradient(180deg, #f3f4f6 0%, #dde1e7 100%);
+    min-height: 780px;
+    display: flex;
+    align-items: center;
+  }
+  #vh-{{ section.id }} .vh__bg,
+  #vh-{{ section.id }} .vh__bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #vh-{{ section.id }} .vh__bg img { opacity: 0.85; }
+  #vh-{{ section.id }} .vh__accent {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, var(--vp-red) 0%, var(--vp-red-dark) 70%);
+    clip-path: polygon(79% 0, 100% 0, 100% 52%, 56% 86%);
+  }
+  #vh-{{ section.id }} .vh__track {
+    position: absolute;
+    left: -6%;
+    bottom: 40px;
+    width: 62%;
+    height: 190px;
+    object-fit: cover;
+    opacity: 0.07;
+    transform: perspective(600px) rotateX(55deg) rotate(-6deg);
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 95%);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 95%);
+    pointer-events: none;
+  }
+  #vh-{{ section.id }} .vh__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    z-index: 1;
+  }
+  #vh-{{ section.id }} .vh__media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #vh-{{ section.id }} .vh__media--contain img { object-fit: contain; object-position: right center; padding: 48px 0 40px; }
+  #vh-{{ section.id }} .vh__media--cover img {
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+  }
+  #vh-{{ section.id }} .vh__media-rip { display: none; }
+  #vh-{{ section.id }} .vh__inner { padding-top: 56px; padding-bottom: 110px; }
+  #vh-{{ section.id }} .vh__content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  #vh-{{ section.id }}.vh--no-image .vh__content { max-width: 760px; }
+  #vh-{{ section.id }} .vh__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vp-ink);
+  }
+  #vh-{{ section.id }} .vh__crumbs li + li::before { content: '›'; margin-right: 6px; color: var(--vp-muted); }
+  #vh-{{ section.id }} .vh__crumbs a { color: inherit; text-decoration: none; }
+  #vh-{{ section.id }} .vh__crumbs a:hover { text-decoration: underline; }
+  #vh-{{ section.id }} .vh__crumbs [aria-current] { color: var(--vp-red); font-weight: 600; }
+  #vh-{{ section.id }} .vh__title { color: var(--vp-navy); }
+  #vh-{{ section.id }} .vh__subtitle {
+    margin: 0;
+    font-family: var(--vp-font-body);
+    font-weight: 600;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.35;
+    color: var(--vp-red);
+  }
+  #vh-{{ section.id }} .vh__text { color: var(--vp-ink); max-width: 500px; }
+  #vh-{{ section.id }} .vh__buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+  #vh-{{ section.id }} .vh__rip .vp-rip { z-index: 4; }
+
+  @media (max-width: 989px) {
+    #vh-{{ section.id }} { display: block; min-height: 0; }
+    #vh-{{ section.id }} .vh__accent { clip-path: polygon(70% 0, 100% 0, 100% 30%, 45% 48%); }
+    #vh-{{ section.id }} .vh__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+    #vh-{{ section.id }} .vh__media--contain img { object-position: center; padding: 24px 12px 32px; }
+    #vh-{{ section.id }} .vh__media--cover img { -webkit-mask-image: none; mask-image: none; }
+    #vh-{{ section.id }} .vh__media-rip { display: block; }
+    #vh-{{ section.id }} .vh__bg { height: 60%; }
+    #vh-{{ section.id }} .vh__inner { padding-top: 32px; padding-bottom: 48px; background: linear-gradient(180deg, #eef0f3 0%, #e4e7ec 100%); }
+    #vh-{{ section.id }}.vh--no-image .vh__inner { background: none; padding-top: 48px; }
+    #vh-{{ section.id }} .vh__content { max-width: none; gap: 14px; }
+    #vh-{{ section.id }} .vh__crumbs ol { margin-bottom: 8px; font-size: 11px; }
+    #vh-{{ section.id }} .vh__rip,
+    #vh-{{ section.id }} .vh__track { display: none; }
+  }
+  @media (max-width: 749px) {
+    #vh-{{ section.id }} .vh__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #vh-{{ section.id }} .vh__buttons .vp-btn { padding-left: 12px; padding-right: 12px; }
+  }
+</style>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Vehicle hero",
+  "tag": "section",
+  "class": "section-vehicle-hero",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Each field can be overridden per collection with the vehicle.* metafields. Use [collection] for the collection title and [vehicle] for the vehicle short name."
+    },
+    { "type": "header", "content": "Breadcrumbs" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "parent_label", "label": "Parent label", "default": "Upgrades by Vehicle" },
+    { "type": "url", "id": "parent_url", "label": "Parent link" },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "title", "label": "Title", "default": "[collection] Upgraded Parts", "info": "Metafield: vehicle.hero_title" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "How to Make a [collection] Better, Faster, and Last Longer", "info": "Metafield: vehicle.hero_subtitle" },
+    { "type": "checkbox", "id": "use_description", "label": "Use collection description when the hero text metafield is empty", "default": true },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Give your [vehicle] longer run time, tougher motors and gearboxes, lights, or more speed, and find the stock parts to repair anything that breaks.</p>", "info": "Metafield: vehicle.hero_text" },
+    { "type": "text", "id": "button_1_label", "label": "First button label", "default": "How to Start" },
+    { "type": "url", "id": "button_1_link", "label": "First button link", "info": "Leave empty to jump to the upgrade steps (#where-to-start)." },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "All Parts" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link", "info": "Leave empty to jump to the parts grid (#all-parts)." },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Fallback vehicle image", "info": "Order used: vehicle.hero_image metafield, then the collection image, then this." },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "contain", "label": "Cut-out vehicle (transparent PNG)" },
+        { "value": "cover", "label": "Full photo" }
+      ],
+      "default": "contain"
+    },
+    { "type": "header", "content": "Design details (all collections)" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image", "info": "Defaults to the misty mountain background." },
+    { "type": "checkbox", "id": "show_accent", "label": "Show red diagonal accent", "default": true },
+    { "type": "checkbox", "id": "show_tire_track", "label": "Show tire tracks", "default": true },
+    { "type": "checkbox", "id": "show_rip", "label": "Show ripped edge", "default": true }
+  ],
+  "presets": [{ "name": "Vehicle hero" }]
+}
+{% endschema %}

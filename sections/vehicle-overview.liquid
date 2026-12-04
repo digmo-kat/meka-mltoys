@@ -1,0 +1,209 @@
+{%- comment -%}
+  Vehicle landing page: "Thinking about a …?" overview + stock spec card.
+  Metafields: vehicle.overview_title, vehicle.overview_text, vehicle.overview_themes (list),
+  vehicle.overview_image, vehicle.overview_specs (list of "Label: Value" lines).
+  Hidden when there's no text and no specs.
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign coll_title = collection.title | default: 'Power Wheels Jeep Wrangler'
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign eyebrow = section.settings.eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign title = vmf.overview_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign image = vmf.overview_image.value | default: section.settings.image
+
+  assign themes = vmf.overview_themes.value
+  if themes == blank and section.settings.themes != blank
+    assign themes = section.settings.themes | split: ','
+  endif
+
+  assign mf_specs = vmf.overview_specs.value
+  assign spec_blocks = section.blocks | where: 'type', 'spec'
+
+  assign has_text = false
+  if vmf.overview_text != blank or section.settings.text != blank
+    assign has_text = true
+  endif
+  assign has_specs = false
+  if mf_specs != blank or spec_blocks.size > 0
+    assign has_specs = true
+  endif
+-%}
+
+{%- unless hidden contains 'Vehicle Overview' -%}
+{%- if has_text or has_specs -%}
+<div class="vp vo" id="vo-{{ section.id }}">
+  <div class="vp-container vo__inner{% unless has_specs %} vo__inner--solo{% endunless %}">
+    <div class="vo__content">
+      {%- if eyebrow != blank -%}<p class="vp-eyebrow">{{ eyebrow }}</p>{%- endif -%}
+      <h2 class="vp-h2">{{ title }}</h2>
+      <div class="vp-body vo__text">
+        {%- if vmf.overview_text != blank -%}
+          {{ vmf.overview_text | metafield_tag }}
+        {%- else -%}
+          {{ section.settings.text | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}
+        {%- endif -%}
+      </div>
+      {%- if themes != blank -%}
+        <div class="vo__themes">
+          <span class="vo__themes-label">{{ section.settings.themes_label | escape }}</span>
+          {%- for theme_item in themes -%}
+            {%- assign theme_name = theme_item | strip -%}
+            {%- if theme_name != blank -%}<span class="vp-pill">{{ theme_name | escape }}</span>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div>
+          <a href="{{ section.settings.button_link | default: '#' }}" class="vp-btn vp-btn--white">
+            {{ section.settings.button_label | escape }}
+            {% render 'vehicle-icon', name: 'arrow-right' %}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if has_specs -%}
+      <div class="vo__card">
+        {%- if image != blank -%}
+          <div class="vo__media">
+            <span class="vp-card__label">{{ section.settings.card_label | escape }}</span>
+            {{ image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 600px, 100vw', widths: '400, 700, 1000', alt: coll_title }}
+          </div>
+        {%- endif -%}
+        <table class="vo__table">
+          <caption class="vp-visually-hidden">{{ section.settings.card_label | escape }}: {{ coll_title }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ section.settings.card_label | escape }}</th>
+              <th scope="col">{{ coll_title }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- if mf_specs != blank -%}
+              {%- for line in mf_specs -%}
+                {%- assign raw_label = line | split: ':' | first -%}
+                {%- assign spec_label = raw_label | strip -%}
+                {%- assign spec_value = line | remove_first: raw_label | remove_first: ':' | strip -%}
+                <tr><th scope="row">{{ spec_label | escape }}</th><td>{{ spec_value | escape }}</td></tr>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for block in spec_blocks -%}
+                <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th><td>{{ block.settings.value | escape }}</td></tr>
+              {%- endfor -%}
+            {%- endif -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  #vo-{{ section.id }} { background: #fff; padding: 110px 0 120px; }
+  #vo-{{ section.id }} .vo__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: center;
+  }
+  #vo-{{ section.id }} .vo__inner--solo { grid-template-columns: minmax(0, 760px); }
+  #vo-{{ section.id }} .vo__content { display: flex; flex-direction: column; gap: 18px; }
+  #vo-{{ section.id }} .vo__text { font-size: 16px; }
+  #vo-{{ section.id }} .vo__themes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #vo-{{ section.id }} .vo__themes-label {
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vp-muted);
+    margin-right: 2px;
+  }
+  #vo-{{ section.id }} .vo__card {
+    background: #fff;
+    border: 4px solid var(--vp-navy);
+    border-radius: 16px;
+    box-shadow: var(--vp-shadow);
+    overflow: hidden;
+  }
+  #vo-{{ section.id }} .vo__media {
+    position: relative;
+    aspect-ratio: 2.5 / 1;
+    background: radial-gradient(circle at 50% 40%, #fbfbfb 0%, #e6e7e9 100%);
+  }
+  #vo-{{ section.id }} .vo__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #vo-{{ section.id }} .vo__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #vo-{{ section.id }} .vo__table thead th {
+    background: var(--vp-navy);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  #vo-{{ section.id }} .vo__table thead th:last-child { text-align: right; }
+  #vo-{{ section.id }} .vo__table tbody th,
+  #vo-{{ section.id }} .vo__table td {
+    padding: 13px 20px;
+    border-top: 1px solid var(--vp-line);
+    text-align: left;
+    font-weight: 400;
+    color: var(--vp-muted);
+  }
+  #vo-{{ section.id }} .vo__table td { text-align: right; font-weight: 700; color: var(--vp-ink); }
+  #vo-{{ section.id }} .vo__table tbody tr:nth-child(even) { background: #faf8f2; }
+
+  @media (max-width: 989px) {
+    #vo-{{ section.id }} { padding: 56px 0 64px; }
+    #vo-{{ section.id }} .vo__inner { grid-template-columns: 1fr; gap: 32px; }
+    #vo-{{ section.id }} .vo__text { font-size: 15px; }
+    #vo-{{ section.id }} .vo__content .vp-btn { width: 100%; }
+    #vo-{{ section.id }} .vo__table { font-size: 13px; }
+    #vo-{{ section.id }} .vo__table tbody th,
+    #vo-{{ section.id }} .vo__table td,
+    #vo-{{ section.id }} .vo__table thead th { padding-left: 12px; padding-right: 12px; }
+  }
+</style>
+{%- endif -%}
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Vehicle overview",
+  "tag": "section",
+  "class": "section-vehicle-overview",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows when the collection has vehicle.overview_text or vehicle.overview_specs (one \"Label: Value\" per line), or when text/spec rows are set here. Use [collection] / [vehicle] tokens."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New to the [vehicle]?" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Thinking About a [collection]?", "info": "Metafield: vehicle.overview_title" },
+    { "type": "richtext", "id": "text", "label": "Fallback text", "info": "Metafield: vehicle.overview_text" },
+    { "type": "text", "id": "themes_label", "label": "Themes label", "default": "Themes" },
+    { "type": "text", "id": "themes", "label": "Fallback themes", "info": "Comma separated. Metafield: vehicle.overview_themes" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "How to Start Modifying Your Power Wheels" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Spec card" },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "Stock Spec" },
+    { "type": "image_picker", "id": "image", "label": "Fallback image", "info": "Metafield: vehicle.overview_image" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Voltage" },
+        { "type": "text", "id": "value", "label": "Value", "default": "12V" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Vehicle overview" }]
+}
+{% endschema %}

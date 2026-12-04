@@ -1,0 +1,230 @@
+{
+  "sections": {
+    "hero": {
+      "type": "vehicle-hero",
+      "settings": {
+        "show_breadcrumbs": true,
+        "parent_label": "Upgrades by Vehicle",
+        "parent_url": "shopify://pages/upgrades-by-vehicle",
+        "title": "[collection] Upgraded Parts",
+        "subtitle": "How to Make a [collection] Better, Faster, and Last Longer",
+        "use_description": true,
+        "text": "<p>Give your [vehicle] longer run time, tougher motors and gearboxes, lights, or more speed, and find the stock parts to repair anything that breaks.</p>",
+        "button_1_label": "How to Start",
+        "button_1_link": "",
+        "button_2_label": "All Parts",
+        "button_2_link": "",
+        "image_fit": "contain",
+        "show_accent": true,
+        "show_tire_track": true,
+        "show_rip": true
+      }
+    },
+    "steps": {
+      "type": "vehicle-upgrade-steps",
+      "blocks": {
+        "step_go_faster": {
+          "type": "step",
+          "settings": {
+            "slot": "1",
+            "eyebrow": "Better Motors",
+            "title": "Go Faster",
+            "text": "<p>Speed comes from more voltage paired with motors and gearboxes built to handle it. Each kit includes everything that has to change together.</p>",
+            "card_size": "lg",
+            "label_style": "red",
+            "list_style": "stacked",
+            "note": "<p>Add a <strong>Brake Reduction Module</strong> with any speed upgrade.</p>",
+            "show_button": true,
+            "layout": "media_left",
+            "background": "white",
+            "rip_style": "none",
+            "decorations": "none"
+          }
+        },
+        "step_run_longer": {
+          "type": "step",
+          "settings": {
+            "slot": "2",
+            "eyebrow": "Better Batteries",
+            "title": "Run Longer",
+            "text": "<p>A better battery is the simplest way to get more time between charges.</p><p>Thinking about power tool batteries? On a stock [vehicle] they usually cut run time to less than half and burn up the motors, gears, and switches.</p>",
+            "card_size": "sm",
+            "label_style": "dark",
+            "list_style": "stacked",
+            "note": "",
+            "show_button": true,
+            "layout": "media_right",
+            "background": "light",
+            "rip_style": "none",
+            "decorations": "tools"
+          }
+        },
+        "step_last_longer": {
+          "type": "step",
+          "settings": {
+            "slot": "3",
+            "eyebrow": "Durability",
+            "title": "Last Longer",
+            "text": "<p>Stock motors and gearboxes wear out, especially with heavy use. Our Phoenix gearboxes were designed specifically for high-speed ride-on use, and our staged motor and gearbox kits come as matched pairs, so one purchase covers the whole [vehicle].</p>",
+            "card_size": "lg",
+            "label_style": "dark",
+            "list_style": "stacked",
+            "note": "<p>Not sure which stage fits? Read <strong>Staged Motor/Gearboxes Explained</strong>.</p>",
+            "show_button": true,
+            "layout": "media_left",
+            "background": "beige",
+            "rip_style": "strip",
+            "rip_color": "#ffffff",
+            "decorations": "none"
+          }
+        },
+        "step_accessories": {
+          "type": "step",
+          "settings": {
+            "slot": "4",
+            "eyebrow": "Style",
+            "title": "Accessories",
+            "text": "<p>Accessories are where the [vehicle] starts to look like your kid's own. Add lights, swap in fresh tires and wheels, and finish it with new decals.</p>",
+            "card_size": "sm",
+            "label_style": "dark",
+            "list_collections": [
+              "power-wheels-lighting-upgrades",
+              "tires-wheels",
+              "stickers",
+              "other-cool-upgrades"
+            ],
+            "list_style": "columns",
+            "note": "",
+            "show_button": true,
+            "layout": "media_right",
+            "background": "white",
+            "rip_style": "none",
+            "decorations": "none"
+          }
+        }
+      },
+      "block_order": [
+        "step_go_faster",
+        "step_run_longer",
+        "step_last_longer",
+        "step_accessories"
+      ],
+      "settings": {
+        "anchor_id": "where-to-start",
+        "eyebrow": "Tech-Recommended Upgrades",
+        "title": "Where to Start",
+        "text": "<p>Here are some of our techs' recommendations for the [collection], based on the happy responses we've had from customers and the budget you've got to work with.</p>",
+        "link_label": "How to Start Modifying Your Power Wheels",
+        "link_url": "shopify://pages/how-to-start-modifying-power-wheels-and-ride-on-toys",
+        "show_nav": true,
+        "show_divider": true,
+        "button_label": "Shop All [vehicle] Parts",
+        "button_link": ""
+      }
+    },
+    "parts": {
+      "type": "vehicle-parts",
+      "blocks": {
+        "searchanise_search_filter_app_block_vehicle": {
+          "type": "shopify://apps/searchanise-search-filter/blocks/app-block/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "searchanise_search_filter_app_block_vehicle"
+      ],
+      "settings": {
+        "anchor_id": "all-parts",
+        "eyebrow": "Shop the [vehicle]",
+        "title": "All [collection] Parts",
+        "text": "<p>Every upgrade and replacement part for the [collection]. Filter by category to find what you need.</p>",
+        "products_per_page": 16,
+        "show_tire_track": true,
+        "show_swirl": true,
+        "show_rip": true
+      }
+    },
+    "videos": {
+      "type": "vehicle-videos",
+      "settings": {
+        "eyebrow": "Watch & Wrench",
+        "title": "[collection] Videos",
+        "text": "<p>Install walkthroughs and upgrade builds from the <a href=\"https://www.youtube.com/channel/UC3A3_SgqzY0glmpl0qzRSCw\" title=\"ML Toys YouTube channel\">ML Toys YouTube channel</a>.</p>",
+        "button_label": "Subscribe on YouTube",
+        "button_link": "",
+        "show_rips": true,
+        "show_burst": true
+      }
+    },
+    "overview": {
+      "type": "vehicle-overview",
+      "settings": {
+        "eyebrow": "New to the [vehicle]?",
+        "title": "Thinking About a [collection]?",
+        "text": "",
+        "themes_label": "Themes",
+        "themes": "",
+        "button_label": "How to Start Modifying Your Power Wheels",
+        "button_link": "shopify://pages/how-to-start-modifying-power-wheels-and-ride-on-toys",
+        "card_label": "Stock Spec"
+      }
+    },
+    "guides": {
+      "type": "vehicle-guides",
+      "settings": {
+        "eyebrow": "Keep Learning",
+        "title": "Helpful Guides",
+        "blog": "power-wheels-and-ride-on-toys",
+        "read_more": "Read the guide",
+        "view_all_label": "All guides & articles",
+        "view_all_link": "shopify://blogs/power-wheels-and-ride-on-toys",
+        "show_background": true,
+        "show_flourish": true
+      }
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "eyebrow": "Still Wondering?",
+        "headline": "[collection] FAQs",
+        "blurb": "Can't find what you're looking for? Email us at <a href=\"mailto:support@mltoys.com\">support@mltoys.com</a> and a real human writes back.",
+        "cta_label": "Email ML Toys",
+        "cta_url": "mailto:support@mltoys.com",
+        "cta_show_arrow": true,
+        "faq_source": "metafield_first",
+        "open_first": true,
+        "layout": "split",
+        "background_color": "#ffffff",
+        "eyebrow_color": "#e11d2a",
+        "open_background": "#f4efe2",
+        "open_style": "outlined",
+        "show_path": false,
+        "show_tire_track": true,
+        "show_top_rip": false,
+        "top_rip_bg": "#ffffff",
+        "show_bottom_rip": false,
+        "bottom_rip_bg": "#ffffff"
+      }
+    },
+    "related": {
+      "type": "vehicle-related",
+      "settings": {
+        "eyebrow": "Upgrades by Vehicle",
+        "title": "Upgrades for Other Power Wheels Vehicles",
+        "card_subtext": "Shop upgrades",
+        "button_label": "Shop By Vehicle",
+        "button_link": "shopify://pages/upgrades-by-vehicle"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "parts",
+    "videos",
+    "overview",
+    "guides",
+    "faq",
+    "related"
+  ]
+}

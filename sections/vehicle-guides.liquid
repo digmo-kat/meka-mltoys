@@ -1,0 +1,211 @@
+{%- comment -%}
+  Vehicle landing page: Helpful Guides (3 blog articles).
+  Source order: articles in the chosen blog tagged with the vehicle.guides_tag metafield →
+  the Guide blocks → the blog's latest 3 articles.
+  Card label: block label, or the article's custom.card_label metafield.
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign coll_title = collection.title | default: 'Power Wheels Jeep Wrangler'
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign blog = section.settings.blog
+  assign tag = vmf.guides_tag.value | strip
+  assign post_blocks = section.blocks | where: 'type', 'guide'
+
+  assign mode = 'none'
+  if tag != blank and blog != blank
+    for a in blog.articles
+      if a.tags contains tag
+        assign mode = 'tag'
+        break
+      endif
+    endfor
+  endif
+  if mode == 'none' and post_blocks.size > 0
+    assign mode = 'manual'
+  endif
+  if mode == 'none' and blog != blank and blog.articles_count > 0
+    assign mode = 'latest'
+  endif
+
+  assign title = section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+-%}
+
+{%- unless hidden contains 'Helpful Guides' or mode == 'none' -%}
+<div class="vp vg" id="vg-{{ section.id }}">
+  {%- if section.settings.show_background -%}
+    <img class="vg__bg" src="{{ 'vehicle-mist-bg.jpg' | asset_url }}" alt="" aria-hidden="true" loading="lazy" width="1754" height="897">
+  {%- endif -%}
+  <div class="vp-container">
+    <div class="vg__head">
+      <div class="vg__titles">
+        {%- if section.settings.eyebrow != blank -%}<p class="vp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="vp-h2 vg__title">
+          {{ title }}
+          {%- if section.settings.show_flourish -%}
+            <span class="vg__flourish vp-deco" aria-hidden="true">{{ 'sp-flourish-arrow.svg' | inline_asset_content }}</span>
+          {%- endif -%}
+        </h2>
+      </div>
+      {%- if section.settings.view_all_label != blank -%}
+        <a class="vg__all" href="{{ section.settings.view_all_link | default: blog.url }}">
+          {{ section.settings.view_all_label | escape }} {% render 'vehicle-icon', name: 'arrow-right' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="vg__grid">
+      {%- assign shown = 0 -%}
+      {%- if mode == 'manual' -%}
+        {%- for block in post_blocks limit: 3 -%}
+          {%- if block.settings.article != blank -%}
+            {% render 'vehicle-guide-card', article: block.settings.article, label: block.settings.label, read_more: section.settings.read_more, attrs: block.shopify_attributes %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for article in blog.articles -%}
+          {%- if mode == 'tag' -%}
+            {%- unless article.tags contains tag -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {% render 'vehicle-guide-card', article: article, read_more: section.settings.read_more %}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.view_all_label != blank -%}
+      <a class="vp-btn vp-btn--white vg__all-mobile" href="{{ section.settings.view_all_link | default: blog.url }}">
+        {{ section.settings.view_all_label | escape }} {% render 'vehicle-icon', name: 'arrow-right' %}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  #vg-{{ section.id }} { background: var(--vp-mist); padding: 110px 0 120px; }
+  #vg-{{ section.id }} .vg__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  #vg-{{ section.id }} .vg__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  #vg-{{ section.id }} .vg__titles { display: flex; flex-direction: column; gap: 12px; }
+  #vg-{{ section.id }} .vg__title { display: inline-flex; align-items: flex-start; gap: 18px; }
+  #vg-{{ section.id }} .vg__flourish {
+    display: inline-block;
+    width: 92px;
+    height: 64px;
+    margin-top: -14px;
+    flex-shrink: 0;
+    --stroke-0: var(--vp-navy);
+    color: var(--vp-navy);
+  }
+  #vg-{{ section.id }} .vg__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--vp-red);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  #vg-{{ section.id }} .vg__all svg { width: 14px; height: 14px; }
+  #vg-{{ section.id }} .vg__all-mobile { display: none; }
+  #vg-{{ section.id }} .vg__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  #vg-{{ section.id }} .vg-card { height: 100%; }
+  #vg-{{ section.id }} .vg-card .vp-card__media { aspect-ratio: 1.65 / 1; background: #ddd; }
+  #vg-{{ section.id }} .vg-card .vp-card__media img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+  #vg-{{ section.id }} .vg-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 24px 26px;
+    flex: 1;
+  }
+  #vg-{{ section.id }} .vg-card__title {
+    margin: 0;
+    font-family: var(--vp-font-body);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--vp-ink);
+  }
+  #vg-{{ section.id }} .vg-card__excerpt { margin: 0; font-size: 14px; line-height: 1.55; color: var(--vp-text); }
+  #vg-{{ section.id }} .vg-card__more {
+    margin-top: auto;
+    padding-top: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--vp-red);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  #vg-{{ section.id }} .vg-card__more svg { width: 13px; height: 13px; }
+
+  @media (max-width: 989px) {
+    #vg-{{ section.id }} { padding: 56px 0 64px; }
+    #vg-{{ section.id }} .vg__head { margin-bottom: 24px; }
+    #vg-{{ section.id }} .vg__all { display: none; }
+    #vg-{{ section.id }} .vg__all-mobile { display: flex; width: 100%; margin-top: 28px; color: var(--vp-red); }
+    #vg-{{ section.id }} .vg__grid { grid-template-columns: 1fr; gap: 24px; }
+    #vg-{{ section.id }} .vg__flourish { width: 54px; height: 38px; margin-top: -6px; }
+    #vg-{{ section.id }} .vg-card__title { font-size: 18px; }
+  }
+</style>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Vehicle guides",
+  "tag": "section",
+  "class": "section-vehicle-guides",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows up to 3 articles. Order used: blog articles tagged with the collection's vehicle.guides_tag metafield, then the Guide blocks, then the blog's latest articles."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Keep Learning" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Helpful Guides" },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "text", "id": "read_more", "label": "Card link label", "default": "Read the guide" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "All guides & articles" },
+    { "type": "url", "id": "view_all_link", "label": "View all link", "info": "Defaults to the selected blog." },
+    { "type": "header", "content": "Design details (all collections)" },
+    { "type": "checkbox", "id": "show_background", "label": "Show misty background", "default": true },
+    { "type": "checkbox", "id": "show_flourish", "label": "Show arrow flourish", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guide",
+      "limit": 3,
+      "settings": [
+        { "type": "article", "id": "article", "label": "Article" },
+        { "type": "text", "id": "label", "label": "Label", "info": "e.g. Buying guide" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Vehicle guides" }]
+}
+{% endschema %}

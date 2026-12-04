@@ -1,0 +1,47 @@
+{%- comment -%}
+  Product card for the vehicle-* sections (step cards).
+
+  Accepts:
+  - product: {Object} Product
+  - size: {String} 'lg' (wide, stacked cards) or 'sm' (square, side-by-side cards)
+  - label_style: {String} 'dark' or 'red' (optional)
+  - sizes: {String} image sizes attribute (optional)
+
+  Label comes from the product's custom.card_label metafield, falling back to the product type.
+{%- endcomment -%}
+{%- liquid
+  assign card_size = size | default: 'sm'
+  assign label = product.metafields.custom.card_label.value | default: product.type
+  assign image = product.featured_media.preview_image | default: product.featured_image
+  assign img_sizes = sizes
+  if img_sizes == blank
+    if card_size == 'lg'
+      assign img_sizes = '(min-width: 990px) 560px, 100vw'
+    else
+      assign img_sizes = '(min-width: 990px) 300px, 50vw'
+    endif
+  endif
+-%}
+<a
+  href="{{ product.url }}"
+  class="vp-card vp-card--{{ card_size }}{% if label_style == 'red' %} vp-card--label-red{% endif %}"
+>
+  <div class="vp-card__media">
+    {%- if label != blank -%}
+      <span class="vp-card__label">{{ label | escape }}</span>
+    {%- endif -%}
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 1200
+        | image_tag: loading: 'lazy', widths: '300, 450, 600, 900, 1200', sizes: img_sizes, alt: product.title
+      }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="vp-card__body">
+    <h3 class="vp-card__title">{{ product.title }}</h3>
+    <span class="vp-card__arrow">{% render 'vehicle-icon', name: 'arrow-right' %}</span>
+  </div>
+</a>

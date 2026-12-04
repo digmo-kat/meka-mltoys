@@ -1,0 +1,323 @@
+{%- comment -%}
+  Vehicle landing page: YouTube videos.
+  Source: vehicle.videos metafield (list of the existing how_to metaobjects: title, thumbnail,
+  youtube_url, description, optional label). Falls back to the Video blocks.
+  YouTube Shorts links (/shorts/…) render as a tall card.
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign coll_title = collection.title | default: 'Power Wheels Jeep Wrangler'
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign title = vmf.videos_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign eyebrow = section.settings.eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign mf_videos = vmf.videos.value
+  assign video_blocks = section.blocks | where: 'type', 'video'
+
+  assign has_videos = false
+  if mf_videos != blank or video_blocks.size > 0
+    assign has_videos = true
+  endif
+-%}
+
+{%- if has_videos -%}
+{%- unless hidden contains 'Videos' -%}
+<div class="vp vv" id="vv-{{ section.id }}">
+  {%- if section.settings.show_rips -%}
+    {% render 'vehicle-rip', position: 'top', color: '#001429', height: 80 %}
+    {% render 'vehicle-rip', position: 'bottom', color: '#001429', height: 80 %}
+  {%- endif -%}
+  {%- if section.settings.show_burst -%}
+    <img class="vv__burst" src="{{ 'ssf-burst.svg' | asset_url }}" alt="" aria-hidden="true" loading="lazy" width="1625" height="1280">
+  {%- endif -%}
+
+  <div class="vp-container">
+    <div class="vv__head">
+      <div class="vv__titles">
+        {%- if eyebrow != blank -%}<p class="vp-eyebrow">{{ eyebrow }}</p>{%- endif -%}
+        <h2 class="vp-h2 vv__title">
+          {%- if section.settings.show_burst -%}
+            <span class="vv__flourish vp-deco" aria-hidden="true">{{ 'sp-flourish-lines.svg' | inline_asset_content }}</span>
+          {%- endif -%}
+          {{ title }}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <div class="vp-body vv__text">{{ section.settings.text | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: settings.social_youtube_link }}" class="vp-btn vp-btn--white vv__subscribe" target="_blank" rel="noopener">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="vv__grid">
+      {%- liquid
+        if mf_videos != blank
+          assign source = mf_videos
+          assign from_mf = true
+        else
+          assign source = video_blocks
+          assign from_mf = false
+        endif
+      -%}
+      {%- for item in source limit: 6 -%}
+        {%- liquid
+          if from_mf
+            assign v_title = item.title.value
+            assign v_url = item.youtube_url.value | append: ''
+            assign v_thumb = item.thumbnail.value
+            assign v_label = item.label.value
+            assign v_desc = item.description | metafield_tag | strip_html | truncatewords: 28
+            assign v_attrs = ''
+          else
+            assign v_title = item.settings.title
+            assign v_url = item.settings.youtube_url | append: ''
+            assign v_thumb = item.settings.image
+            assign v_label = item.settings.label
+            assign v_desc = item.settings.description
+            assign v_attrs = item.shopify_attributes
+          endif
+
+          assign is_short = false
+          if v_url contains '/shorts/'
+            assign is_short = true
+          endif
+          assign yt_id = v_url | replace: 'https://youtu.be/', '' | replace: 'https://www.youtube.com/watch?v=', '' | replace: 'https://youtube.com/watch?v=', '' | replace: 'https://m.youtube.com/watch?v=', ''
+          assign yt_id = yt_id | replace: 'https://www.youtube.com/shorts/', '' | replace: 'https://youtube.com/shorts/', '' | replace: 'https://www.youtube.com/embed/', '' | split: '?' | first | split: '&' | first
+          if is_short and v_label == blank
+            assign v_label = 'Shorts'
+          endif
+        -%}
+        {%- if yt_id != blank -%}
+          <article class="vv-card{% if is_short %} vv-card--short{% endif %}" {{ v_attrs }}>
+            <div class="vv-card__player" data-yt="{{ yt_id | escape }}">
+              {%- if v_thumb != blank -%}
+                {{ v_thumb | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '400, 700, 1000', alt: v_title, class: 'vv-card__poster' }}
+              {%- else -%}
+                <img class="vv-card__poster" src="https://i.ytimg.com/vi/{{ yt_id | escape }}/hqdefault.jpg" alt="{{ v_title | escape }}" loading="lazy" width="480" height="360">
+              {%- endif -%}
+              {%- if v_label != blank -%}
+                <span class="vv-card__label">{% unless is_short %}{% render 'vehicle-icon', name: 'play' %}{% endunless %}{{ v_label | escape }}</span>
+              {%- endif -%}
+              <button type="button" class="vv-card__play" aria-label="Play video: {{ v_title | escape }}">
+                {% render 'vehicle-icon', name: 'play' %}
+              </button>
+            </div>
+            <div class="vv-card__body">
+              {%- if v_title != blank -%}<h3 class="vv-card__title">{{ v_title }}</h3>{%- endif -%}
+              {%- if v_desc != blank -%}<p class="vv-card__desc">{{ v_desc }}</p>{%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('vv-{{ section.id }}');
+    if (!root) return;
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest('.vv-card__play');
+      if (!button) return;
+      var player = button.closest('.vv-card__player');
+      var id = player && player.getAttribute('data-yt');
+      if (!id) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = button.getAttribute('aria-label') || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      player.classList.add('is-playing');
+      player.innerHTML = '';
+      player.appendChild(iframe);
+    });
+  })();
+</script>
+
+<style>
+  #vv-{{ section.id }} {
+    background: var(--vp-navy);
+    color: #fff;
+    padding: 130px 0 140px;
+    margin: 40px 0;
+  }
+  #vv-{{ section.id }} .vv__burst {
+    position: absolute;
+    right: -12%;
+    top: -4%;
+    width: 75%;
+    max-width: 1100px;
+    height: auto;
+    opacity: 0.12;
+    pointer-events: none;
+    filter: brightness(1.6);
+  }
+  #vv-{{ section.id }} .vv__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  #vv-{{ section.id }} .vv__titles { display: flex; flex-direction: column; gap: 12px; }
+  #vv-{{ section.id }} .vv__title { color: #fff; position: relative; }
+  #vv-{{ section.id }} .vv__flourish {
+    position: absolute;
+    left: -42px;
+    top: -6px;
+    width: 34px;
+    height: 32px;
+    --stroke-0: #ffffff;
+  }
+  #vv-{{ section.id }} .vv__text { color: #e5e8ee; }
+  #vv-{{ section.id }} .vv__text a { color: #fff; }
+  #vv-{{ section.id }} .vv__subscribe { flex-shrink: 0; border-color: #fff; box-shadow: none; }
+
+  #vv-{{ section.id }} .vv__grid { display: flex; gap: 24px; align-items: flex-start; }
+  #vv-{{ section.id }} .vv-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  #vv-{{ section.id }} .vv-card__player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d2038;
+  }
+  #vv-{{ section.id }} .vv-card__poster,
+  #vv-{{ section.id }} .vv-card__player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  #vv-{{ section.id }} .vv-card__label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 4px;
+    background: var(--vp-ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  #vv-{{ section.id }} .vv-card__label svg { width: 10px; height: 10px; }
+  #vv-{{ section.id }} .vv-card__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 72px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 4px solid var(--vp-navy);
+    background: var(--vp-red);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: -2px 4px 0 var(--vp-navy);
+    transition: transform 0.15s ease;
+  }
+  #vv-{{ section.id }} .vv-card__play:hover { transform: translate(-50%, -50%) scale(1.06); }
+  #vv-{{ section.id }} .vv-card__play svg { width: 28px; height: 28px; margin-left: 3px; }
+  #vv-{{ section.id }} .vv-card__title {
+    margin: 0;
+    font-family: var(--vp-font-head);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.25;
+    color: #fff;
+  }
+  #vv-{{ section.id }} .vv-card__desc { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #c9cfd8; }
+
+  /* Shorts: tall card with the text over the poster */
+  #vv-{{ section.id }} .vv-card--short {
+    flex: 0 0 21%;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  #vv-{{ section.id }} .vv-card--short .vv-card__player { aspect-ratio: 9 / 16; border-radius: 0; }
+  #vv-{{ section.id }} .vv-card--short .vv-card__play { width: 52px; height: 52px; top: 42%; border-width: 3px; }
+  #vv-{{ section.id }} .vv-card--short .vv-card__play svg { width: 20px; height: 20px; }
+  #vv-{{ section.id }} .vv-card--short .vv-card__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 14px 16px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 20, 41, 0.92) 45%);
+    pointer-events: none;
+  }
+  #vv-{{ section.id }} .vv-card--short .vv-card__player.is-playing + .vv-card__body { display: none; }
+  #vv-{{ section.id }} .vv-card--short .vv-card__title { font-family: var(--vp-font-body); font-size: 15px; }
+  #vv-{{ section.id }} .vv-card--short .vv-card__desc { font-size: 12px; margin-top: 6px; }
+
+  @media (max-width: 989px) {
+    #vv-{{ section.id }} { padding: 80px 0 90px; margin: 24px 0; }
+    #vv-{{ section.id }} .vv__head { flex-direction: column; align-items: stretch; gap: 20px; margin-bottom: 28px; }
+    #vv-{{ section.id }} .vv__subscribe { width: 100%; }
+    #vv-{{ section.id }} .vv__flourish { display: none; }
+    #vv-{{ section.id }} .vv__grid { flex-direction: column; gap: 32px; }
+    #vv-{{ section.id }} .vv-card { flex: none; width: 100%; }
+    #vv-{{ section.id }} .vv-card--short { width: min(70%, 320px); align-self: center; }
+    #vv-{{ section.id }} .vv-card__title { font-size: 18px; }
+    #vv-{{ section.id }} .vv__burst { width: 160%; right: -60%; }
+  }
+</style>
+{%- endunless -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vehicle videos",
+  "tag": "section",
+  "class": "section-vehicle-videos",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Videos come from the vehicle.videos metafield (How-to entries). When it's empty, the Video blocks below show. Use [collection] / [vehicle] tokens."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Watch & Wrench" },
+    { "type": "text", "id": "title", "label": "Title", "default": "[collection] Videos", "info": "Metafield: vehicle.videos_title" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Install walkthroughs and upgrade builds from the <a href=\"https://www.youtube.com/channel/UC3A3_SgqzY0glmpl0qzRSCw\" title=\"ML Toys YouTube channel\">ML Toys YouTube channel</a>.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe on YouTube" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the YouTube link in theme settings." },
+    { "type": "header", "content": "Design details (all collections)" },
+    { "type": "checkbox", "id": "show_rips", "label": "Show ripped edges", "default": true },
+    { "type": "checkbox", "id": "show_burst", "label": "Show background stripes and title flourish", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "youtube_url", "label": "YouTube URL", "info": "Regular or /shorts/ link." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "label", "label": "Label", "info": "e.g. Install walkthrough" },
+        { "type": "image_picker", "id": "image", "label": "Poster image", "info": "Defaults to the YouTube thumbnail." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Vehicle videos" }]
+}
+{% endschema %}

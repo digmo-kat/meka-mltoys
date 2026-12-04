@@ -1,0 +1,143 @@
+{%- comment -%}
+  Vehicle landing page: "Upgrades for Other … Vehicles".
+  Source: vehicle.related_vehicles metafield (list of collections) → the Collections setting.
+  Card name uses each collection's vehicle.short_name metafield when set.
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign vehicles = vmf.related_vehicles.value | default: section.settings.collections
+-%}
+
+{%- unless hidden contains 'Other Vehicles' or vehicles == blank -%}
+<div class="vp vr" id="vr-{{ section.id }}">
+  <div class="vp-container">
+    <div class="vr__head">
+      <div class="vr__titles">
+        {%- if section.settings.eyebrow != blank -%}<p class="vp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.title != blank -%}<h2 class="vp-h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="vp-btn vp-btn--red vr__btn">
+          {{ section.settings.button_label | escape }} {% render 'vehicle-icon', name: 'arrow-right' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="vr__grid" role="list">
+      {%- for item in vehicles limit: 8 -%}
+        {%- if item.id == collection.id -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign v_name = item.metafields.vehicle.short_name.value | default: item.title
+          assign v_image = item.image | default: item.featured_image
+        -%}
+        <li>
+          <a href="{{ item.url }}" class="vp-card vr-card">
+            <div class="vp-card__media">
+              {%- if v_image != blank -%}
+                {{ v_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600', alt: v_name }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="vr-card__body">
+              <span class="vr-card__text">
+                <span class="vr-card__name">{{ v_name | escape }}</span>
+                <span class="vr-card__sub">{{ section.settings.card_subtext | escape }}</span>
+              </span>
+              <span class="vr-card__arrow">{% render 'vehicle-icon', name: 'arrow-right' %}</span>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: '#' }}" class="vp-btn vp-btn--red vr__btn-mobile">
+        {{ section.settings.button_label | escape }} {% render 'vehicle-icon', name: 'arrow-right' %}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  #vr-{{ section.id }} { background: var(--vp-beige); padding: 110px 0 130px; }
+  #vr-{{ section.id }} .vr__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  #vr-{{ section.id }} .vr__titles { display: flex; flex-direction: column; gap: 12px; }
+  #vr-{{ section.id }} .vr__btn { flex-shrink: 0; }
+  #vr-{{ section.id }} .vr__btn-mobile { display: none; }
+  #vr-{{ section.id }} .vr__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  #vr-{{ section.id }} .vr-card .vp-card__media { aspect-ratio: 1.45 / 1; background: #ececec; }
+  #vr-{{ section.id }} .vr-card .vp-card__media img { padding: 6%; }
+  #vr-{{ section.id }} .vr-card__body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px 16px;
+  }
+  #vr-{{ section.id }} .vr-card__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #vr-{{ section.id }} .vr-card__name { font-family: var(--vp-font-head); font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--vp-ink); }
+  #vr-{{ section.id }} .vr-card__sub { font-size: 12px; color: var(--vp-muted); }
+  #vr-{{ section.id }} .vr-card__arrow {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--vp-beige);
+    color: var(--vp-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #vr-{{ section.id }} .vr-card__arrow svg { width: 14px; height: 14px; }
+
+  @media (max-width: 989px) {
+    #vr-{{ section.id }} { padding: 56px 0 64px; }
+    #vr-{{ section.id }} .vr__head { margin-bottom: 24px; }
+    #vr-{{ section.id }} .vr__btn { display: none; }
+    #vr-{{ section.id }} .vr__btn-mobile { display: flex; width: 100%; margin-top: 24px; }
+    #vr-{{ section.id }} .vr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #vr-{{ section.id }} .vr-card__body { padding: 10px 10px 12px; }
+    #vr-{{ section.id }} .vr-card__name { font-size: 14px; }
+    #vr-{{ section.id }} .vr-card__sub { font-size: 11px; }
+    #vr-{{ section.id }} .vr-card__arrow { width: 24px; height: 24px; }
+  }
+</style>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Vehicle: other vehicles",
+  "tag": "section",
+  "class": "section-vehicle-related",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Uses the collection's vehicle.related_vehicles metafield; falls back to the collections chosen here. The current collection is skipped."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Upgrades by Vehicle" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Upgrades for Other Power Wheels Vehicles" },
+    { "type": "collection_list", "id": "collections", "label": "Fallback vehicles", "limit": 8 },
+    { "type": "text", "id": "card_subtext", "label": "Card subtext", "default": "Shop upgrades" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop By Vehicle" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Vehicle: other vehicles" }]
+}
+{% endschema %}

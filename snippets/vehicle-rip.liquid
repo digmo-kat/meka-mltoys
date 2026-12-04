@@ -1,0 +1,17 @@
+{%- comment -%}
+  Ripped-paper edge for the vehicle-* sections. Reuses the sp-rip-top.svg shape as a CSS mask
+  so one asset can be any colour.
+
+  Sits centred on the section edge: half inside the section, half over its neighbour.
+  The colour is the colour of the section doing the tearing.
+
+  Accepts:
+  - position: {String} 'top' or 'bottom'
+  - color: {String} CSS colour of the torn paper
+  - height: {Number} Desktop height in px (optional, default 64)
+{%- endcomment -%}
+<span
+  class="vp-rip vp-rip--{{ position | default: 'top' }}"
+  style="--vp-rip-color: {{ color | default: '#ffffff' }}; --vp-rip-mask: url('{{ 'sp-rip-top.svg' | asset_url }}');{% if height %} --vp-rip-height: {{ height }}px;{% endif %}"
+  aria-hidden="true"
+></span>

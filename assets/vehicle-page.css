@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@600;700&display=swap');
+
+/*
+ * Vehicle landing page (templates/collection.vehicle.json)
+ * Shared tokens + components for the vehicle-* sections.
+ */
+
+:root {
+  --vp-navy: #001429;
+  --vp-red: #e11d2a;
+  --vp-red-dark: #b8131e;
+  --vp-ink: #0b0c0e;
+  --vp-text: #2a2d33;
+  --vp-muted: #5b6370;
+  --vp-beige: #f4efe2;
+  --vp-sand: #f4f2ec;
+  --vp-mist: #eceae5;
+  --vp-line: #e1dccd;
+  --vp-white: #ffffff;
+  --vp-font-head: 'IBM Plex Sans', sans-serif;
+  --vp-font-body: 'Inter', sans-serif;
+  --vp-gutter: 56px;
+  --vp-shadow: -3px 7px 0 var(--vp-navy);
+}
+
+@media (max-width: 989px) {
+  :root { --vp-gutter: 32px; }
+}
+@media (max-width: 749px) {
+  :root { --vp-gutter: 20px; }
+}
+
+.vp {
+  position: relative;
+  font-family: var(--vp-font-body);
+  color: var(--vp-text);
+  /* Clip sideways overflow from decorations without clipping the rips that hang over section edges. */
+  overflow-x: clip;
+}
+.vp *,
+.vp *::before,
+.vp *::after { box-sizing: border-box; }
+
+.vp-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: var(--vp-gutter);
+  padding-right: var(--vp-gutter);
+}
+
+/* ── Type ── */
+.vp-eyebrow {
+  margin: 0;
+  font-family: var(--vp-font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vp-red);
+}
+.vp-h1,
+.vp-h2,
+.vp-h3 {
+  margin: 0;
+  font-family: var(--vp-font-head);
+  font-weight: 700;
+  color: var(--vp-ink);
+  letter-spacing: -0.01em;
+}
+.vp-h1 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1; }
+.vp-h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.05; }
+.vp-h3 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; }
+
+.vp-body {
+  font-family: var(--vp-font-body);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--vp-text);
+}
+.vp-body p { margin: 0 0 0.9em; }
+.vp-body p:last-child { margin-bottom: 0; }
+.vp-body a,
+.vp-note a,
+.vp-link {
+  color: var(--vp-red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 749px) {
+  .vp-body { font-size: 15px; }
+}
+
+/* ── Buttons ── */
+.vp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border: 4px solid var(--vp-navy);
+  border-radius: 96px;
+  box-shadow: -2px 4px 0 var(--vp-navy);
+  font-family: var(--vp-font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vp-btn:hover {
+  transform: translate(1px, -2px);
+  box-shadow: -3px 6px 0 var(--vp-navy);
+}
+.vp-btn--red { background: var(--vp-red); color: var(--vp-white); }
+.vp-btn--white { background: var(--vp-white); color: var(--vp-navy); }
+.vp-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+@media (max-width: 749px) {
+  .vp-btn { font-size: 14px; padding: 11px 22px; white-space: normal; text-align: center; }
+}
+
+/* ── Ripped edges (one shared shape, coloured per use with a mask) ── */
+.vp-rip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--vp-rip-height, 64px);
+  background: var(--vp-rip-color, #ffffff);
+  -webkit-mask: var(--vp-rip-mask) center / 100% 100% no-repeat;
+  mask: var(--vp-rip-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+.vp-rip--top { top: 0; transform: translateY(-50%); }
+.vp-rip--bottom { bottom: 0; transform: translateY(50%) scaleX(-1); }
+@media (max-width: 749px) {
+  .vp-rip { --vp-rip-height: 34px; }
+}
+
+/* ── Step number ── */
+.vp-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--vp-red);
+  border: 3px solid var(--vp-navy);
+  color: var(--vp-white);
+  font-family: var(--vp-font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.vp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Product / collection card ── */
+.vp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--vp-white);
+  border: 4px solid var(--vp-navy);
+  border-radius: 16px;
+  box-shadow: var(--vp-shadow);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--vp-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vp-card:hover {
+  transform: translate(1px, -2px);
+  box-shadow: -4px 9px 0 var(--vp-navy);
+}
+.vp-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 45%, #fbfbfb 0%, #e9e9e9 100%);
+  overflow: hidden;
+}
+.vp-card--lg .vp-card__media { aspect-ratio: 2.1 / 1; }
+.vp-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8%;
+  mix-blend-mode: multiply;
+}
+.vp-card--lg .vp-card__media img { padding: 4% 8%; }
+.vp-card__label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--vp-ink);
+  color: var(--vp-white);
+  font-family: var(--vp-font-body);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.vp-card--label-red .vp-card__label { background: var(--vp-red); }
+.vp-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 18px;
+  flex: 1;
+}
+.vp-card__title {
+  margin: 0;
+  font-family: var(--vp-font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--vp-ink);
+}
+.vp-card--lg .vp-card__title {
+  font-family: var(--vp-font-head);
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.2;
+}
+.vp-card__arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--vp-red);
+}
+@media (max-width: 749px) {
+  .vp-card__body { padding: 12px 12px 14px; }
+  .vp-card__title { font-size: 13px; }
+  .vp-card--lg .vp-card__title { font-size: 17px; }
+  .vp-card__arrow { width: 16px; height: 16px; }
+}
+
+/* ── Link list (products / collections with short descriptions) ── */
+.vp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--vp-line);
+}
+.vp-list__item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--vp-line);
+}
+.vp-list__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--vp-font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--vp-red);
+  text-decoration: none;
+}
+.vp-list__link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.vp-list__link svg { width: 8px; height: 8px; }
+.vp-list__desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-text);
+}
+.vp-list--columns .vp-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
+}
+.vp-list--columns .vp-list__desc { margin: 0; font-weight: 500; }
+@media (max-width: 749px) {
+  .vp-list__link { font-size: 14px; }
+  .vp-list__desc { font-size: 13px; }
+  .vp-list--columns .vp-list__item { display: block; }
+  .vp-list--columns .vp-list__desc { margin-top: 4px; }
+}
+
+/* ── Callout note ── */
+.vp-note {
+  padding: 14px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-line);
+  border-left: 4px solid var(--vp-red);
+  background: var(--vp-beige);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-ink);
+}
+.vp-note p { margin: 0; }
+
+/* ── Small pill tags ── */
+.vp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid #d7d2c3;
+  border-radius: 99px;
+  background: var(--vp-white);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-ink);
+}
+
+/* ── Inline SVG decorations from existing theme assets ── */
+.vp-deco svg { display: block; width: 100%; height: 100%; }
+
+.vp-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

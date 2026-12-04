@@ -1,0 +1,524 @@
+{%- comment -%}
+  Vehicle landing page: "Where to Start" intro + numbered upgrade steps.
+
+  Each Step block is tied to a metafield slot (1–4). For slot N, these collection metafields override
+  the block settings when they have a value:
+    vehicle.step_N_eyebrow, vehicle.step_N_title, vehicle.step_N_text,
+    vehicle.step_N_cards, vehicle.step_N_products, vehicle.step_N_collections,
+    vehicle.step_N_note, vehicle.step_N_image
+  A step is skipped when vehicle.hidden_sections contains "Step N" or when it has no title.
+  Numbers are assigned to the steps that render, so hiding a step renumbers the rest.
+{%- endcomment -%}
+{{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign vmf = collection.metafields.vehicle
+  assign hidden = vmf.hidden_sections.value
+  assign coll_title = collection.title | default: 'Power Wheels Jeep Wrangler'
+  assign vehicle_name = vmf.short_name.value | default: coll_title
+
+  assign intro_eyebrow = vmf.intro_eyebrow.value | default: section.settings.eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign intro_title = vmf.intro_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+
+  assign button_label = section.settings.button_label | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+  assign button_link = section.settings.button_link | default: '#all-parts'
+  assign anchor = section.settings.anchor_id | default: 'where-to-start' | handleize
+-%}
+
+{%- comment -%}
+  Steps render into steps_html first so the jump nav above them can list only the steps that show.
+{%- endcomment -%}
+{%- assign step_num = 0 -%}
+{%- assign nav_html = '' -%}
+{%- capture steps_html -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign slot = block.settings.slot
+      assign use_mf = false
+      if slot != 'none'
+        assign hide_key = 'Step ' | append: slot
+        if hidden contains hide_key
+          continue
+        endif
+        assign use_mf = true
+        assign p = 'step_' | append: slot | append: '_'
+      endif
+
+      assign s_eyebrow = block.settings.eyebrow
+      assign s_title = block.settings.title
+      assign s_cards = block.settings.cards
+      assign s_products = block.settings.list_products
+      assign s_collections = block.settings.list_collections
+      assign s_image = block.settings.background_image
+      assign mf_text = nil
+      assign mf_note = nil
+      assign title_from_mf = false
+
+      if use_mf
+        assign k = p | append: 'eyebrow'
+        assign s_eyebrow = vmf[k].value | default: s_eyebrow
+        assign k = p | append: 'title'
+        if vmf[k].value != blank
+          assign s_title = vmf[k].value
+          assign title_from_mf = true
+        endif
+        assign k = p | append: 'cards'
+        assign s_cards = vmf[k].value | default: s_cards
+        assign k = p | append: 'products'
+        assign s_products = vmf[k].value | default: s_products
+        assign k = p | append: 'collections'
+        assign s_collections = vmf[k].value | default: s_collections
+        assign k = p | append: 'image'
+        assign s_image = vmf[k].value | default: s_image
+        assign k = p | append: 'text'
+        if vmf[k] != blank
+          assign mf_text = vmf[k]
+        endif
+        assign k = p | append: 'note'
+        if vmf[k] != blank
+          assign mf_note = vmf[k]
+        endif
+      endif
+
+      if s_title == blank and s_cards == blank
+        continue
+      endif
+
+      assign step_num = step_num | plus: 1
+      assign s_eyebrow = s_eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+      assign s_title = s_title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+
+      assign card_size = block.settings.card_size
+      assign has_list = false
+      if s_products.size > 0 or s_collections.size > 0
+        assign has_list = true
+      endif
+
+      assign nav_label = s_title
+      if title_from_mf == false and block.settings.nav_label != blank
+        assign nav_label = block.settings.nav_label | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
+      endif
+      assign rip_style = block.settings.rip_style | default: 'none'
+    -%}
+    {%- capture nav_item -%}
+      <li><a href="#vs-step-{{ block.id }}">{{ nav_label | escape }}{% render 'vehicle-icon', name: 'arrow-down' %}</a></li>
+    {%- endcapture -%}
+    {%- assign nav_html = nav_html | append: nav_item -%}
+
+    <div
+      class="vs-step vs-step--{{ block.settings.layout }} vs-step--bg-{{ block.settings.background }} vs-step--rip-{{ rip_style }}"
+      id="vs-step-{{ block.id }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if s_image != blank -%}
+        <div class="vs-step__bg" aria-hidden="true">
+          {{ s_image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1200, 1800', alt: '' }}
+        </div>
+      {%- endif -%}
+
+      {%- case rip_style -%}
+        {%- when 'edges' -%}
+          {%- liquid
+            case block.settings.background
+              when 'beige'
+                assign rip_color = '#f4efe2'
+              when 'light'
+                assign rip_color = '#fafafa'
+              else
+                assign rip_color = '#ffffff'
+            endcase
+          -%}
+          {% render 'vehicle-rip', position: 'top', color: rip_color %}
+          {% render 'vehicle-rip', position: 'bottom', color: rip_color %}
+        {%- when 'strip' -%}
+          <span class="vs-step__strip">{% render 'vehicle-rip', position: 'bottom', color: block.settings.rip_color, height: 90 %}</span>
+      {%- endcase -%}
+
+      {%- if block.settings.decorations == 'tools' -%}
+        <div class="vs-deco" aria-hidden="true">
+          <img class="vs-deco__light" src="{{ 'sv-icon-carlight.svg' | asset_url }}" alt="" loading="lazy" width="64" height="54">
+          <img class="vs-deco__lines" src="{{ 'sfaq-path.svg' | asset_url }}" alt="" loading="lazy" width="371" height="404">
+          <img class="vs-deco__tire" src="{{ 'sv-icon-filter.svg' | asset_url }}" alt="" loading="lazy" width="117" height="117">
+          <img class="vs-deco__driver" src="{{ 'sv-icon-screwdriver.svg' | asset_url }}" alt="" loading="lazy" width="25" height="103">
+        </div>
+      {%- endif -%}
+
+      <div class="vp-container vs-step__inner">
+        {%- if s_cards.size > 0 -%}
+          <div class="vs-step__media vs-step__media--{{ card_size }}">
+            {%- for product in s_cards limit: 4 -%}
+              {% render 'vehicle-card', product: product, size: card_size, label_style: block.settings.label_style %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="vs-step__content">
+          <div class="vs-step__head">
+            <div class="vp-kicker">
+              <span class="vp-num" aria-hidden="true">{% if step_num < 10 %}0{% endif %}{{ step_num }}</span>
+              {%- if s_eyebrow != blank -%}<p class="vp-eyebrow">{{ s_eyebrow }}</p>{%- endif -%}
+            </div>
+            <h2 class="vp-h3">
+              <span class="vp-visually-hidden">Step {{ step_num }}: </span>{{ s_title }}
+            </h2>
+            <div class="vp-body">
+              {%- if mf_text != blank -%}
+                {{ mf_text | metafield_tag }}
+              {%- else -%}
+                {{ block.settings.text | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if has_list -%}
+            <ul class="vp-list vs-step__list{% if block.settings.list_style == 'columns' %} vp-list--columns{% endif %}">
+              {%- for item in s_collections -%}
+                {%- assign item_desc = item.metafields.custom.short_description.value | default: item.description | strip_html | truncatewords: 22 -%}
+                <li class="vp-list__item">
+                  <a class="vp-list__link" href="{{ item.url }}">{{ item.title }} {% render 'vehicle-icon', name: 'chevron' %}</a>
+                  {%- if item_desc != blank -%}<p class="vp-list__desc">{{ item_desc }}</p>{%- endif -%}
+                </li>
+              {%- endfor -%}
+              {%- for item in s_products -%}
+                {%- assign item_desc = item.metafields.custom.short_description.value | default: item.description | strip_html | truncatewords: 22 -%}
+                <li class="vp-list__item">
+                  <a class="vp-list__link" href="{{ item.url }}">{{ item.title }} {% render 'vehicle-icon', name: 'chevron' %}</a>
+                  {%- if item_desc != blank -%}<p class="vp-list__desc">{{ item_desc }}</p>{%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if mf_note != blank -%}
+            <div class="vp-note vs-step__note">{{ mf_note | metafield_tag }}</div>
+          {%- elsif block.settings.note != blank -%}
+            <div class="vp-note vs-step__note">{{ block.settings.note | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}</div>
+          {%- endif -%}
+
+          {%- if block.settings.show_button and button_label != blank -%}
+            <div class="vs-step__cta">
+              <a href="{{ button_link }}" class="vp-btn vp-btn--red">
+                {{ button_label }}
+                {% render 'vehicle-icon', name: 'arrow-down' %}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div id="{{ anchor }}" class="vp vs" data-section="{{ section.id }}">
+  {%- unless hidden contains 'Where to Start' -%}
+    {%- if intro_title != blank or intro_eyebrow != blank -%}
+      <div class="vp-container vs__intro">
+        {%- if intro_eyebrow != blank -%}<p class="vp-eyebrow">{{ intro_eyebrow }}</p>{%- endif -%}
+        {%- if intro_title != blank -%}<h2 class="vp-h2">{{ intro_title }}</h2>{%- endif -%}
+        <div class="vp-body vs__intro-text">
+          {%- if vmf.intro_text != blank -%}
+            {{ vmf.intro_text | metafield_tag }}
+          {%- else -%}
+            {{ section.settings.text | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name }}
+          {%- endif -%}
+        </div>
+        {%- if section.settings.link_label != blank -%}
+          <a class="vs__intro-link" href="{{ section.settings.link_url | default: '#' }}">
+            {{ section.settings.link_label | escape }} {% render 'vehicle-icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_nav and step_num > 1 -%}
+          <nav class="vs__nav" aria-label="Upgrade steps">
+            <ul>{{ nav_html }}</ul>
+          </nav>
+        {%- endif -%}
+        {%- if section.settings.show_divider -%}<hr class="vs__divider{% if section.settings.show_nav and step_num > 1 %} vs__divider--mobile{% endif %}">{%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endunless -%}
+
+  {{ steps_html }}
+</div>
+
+<style>
+  #{{ anchor }} { scroll-margin-top: 100px; background: #fff; }
+  #{{ anchor }} .vs__intro { padding-top: 96px; display: flex; flex-direction: column; gap: 14px; }
+  #{{ anchor }} .vs__intro-text { max-width: 1100px; margin-top: 4px; }
+  #{{ anchor }} .vs__divider { margin: 50px 0 0; border: 0; border-top: 1px solid var(--vp-line); }
+  #{{ anchor }} .vs__divider--mobile { display: none; }
+  #{{ anchor }} .vs__intro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 6px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--vp-red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #{{ anchor }} .vs__intro-link svg { width: 14px; height: 14px; }
+  #{{ anchor }} .vs__nav { margin-top: 30px; }
+  #{{ anchor }} .vs__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #f5f5f5;
+    border-bottom: 2px solid var(--vp-line);
+  }
+  #{{ anchor }} .vs__nav li { position: relative; }
+  #{{ anchor }} .vs__nav li + li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: #dcdcdc;
+  }
+  #{{ anchor }} .vs__nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 36px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--vp-ink);
+    text-decoration: none;
+  }
+  #{{ anchor }} .vs__nav a:hover { color: var(--vp-red); }
+  #{{ anchor }} .vs__nav svg { width: 13px; height: 13px; color: var(--vp-red); }
+
+  #{{ anchor }} .vs-step { position: relative; padding: 64px 0 104px; scroll-margin-top: 90px; }
+  #{{ anchor }} .vs-step--bg-white { background: #fff; }
+  #{{ anchor }} .vs-step--bg-light { background: #fafafa; }
+  #{{ anchor }} .vs-step--bg-beige { background: var(--vp-beige); }
+  #{{ anchor }} .vs-step--rip-edges { padding-top: 120px; padding-bottom: 120px; margin: 24px 0; }
+  #{{ anchor }} .vs-step--rip-strip { padding-top: 104px; padding-bottom: 150px; }
+  #{{ anchor }} .vs-step__strip .vp-rip { bottom: 140px; z-index: 4; }
+  #{{ anchor }} .vs-step + .vs-step--bg-light,
+  #{{ anchor }} .vs-step--bg-light + .vs-step { padding-top: 104px; }
+  #{{ anchor }} .vs-step--bg-beige .vp-note { background: #fff; }
+
+  #{{ anchor }} .vs-step__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #{{ anchor }} .vs-step__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    opacity: 0.3;
+    filter: grayscale(1);
+    -webkit-mask-image: linear-gradient(100deg, #000 10%, transparent 60%), linear-gradient(180deg, #000 40%, transparent 90%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(100deg, #000 10%, transparent 60%), linear-gradient(180deg, #000 40%, transparent 90%);
+    mask-composite: intersect;
+  }
+
+  #{{ anchor }} .vs-step__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(40px, 6.5vw, 110px);
+    align-items: center;
+  }
+  #{{ anchor }} .vs-step--media_right .vs-step__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  #{{ anchor }} .vs-step--media_right .vs-step__media { order: 2; }
+  #{{ anchor }} .vs-step__inner:not(:has(.vs-step__media)) { grid-template-columns: minmax(0, 760px); }
+
+  #{{ anchor }} .vs-step__media { display: grid; gap: 24px; }
+  #{{ anchor }} .vs-step__media--lg { grid-template-columns: 1fr; }
+  #{{ anchor }} .vs-step__media--sm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+  #{{ anchor }} .vs-step__content { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  #{{ anchor }} .vs-step__head { display: flex; flex-direction: column; gap: 16px; }
+  #{{ anchor }} .vs-step__head .vp-body { font-size: 16px; }
+  #{{ anchor }} .vs-step__cta { margin-top: 4px; }
+
+  /* Decorative tool icons (editor toggle) */
+  #{{ anchor }} .vs-deco img { position: absolute; pointer-events: none; z-index: 0; }
+  #{{ anchor }} .vs-deco__light { width: 44px; right: 41%; top: 16%; opacity: 0.6; }
+  #{{ anchor }} .vs-deco__lines { width: 140px; right: 0; top: 4%; opacity: 0.8; }
+  #{{ anchor }} .vs-deco__tire { width: 80px; right: 24%; bottom: 6%; opacity: 0.35; }
+  #{{ anchor }} .vs-deco__driver { width: 34px; right: 8%; bottom: 24%; transform: rotate(35deg); z-index: 2; }
+
+  @media (max-width: 989px) {
+    #{{ anchor }} .vs__intro { padding-top: 56px; }
+    #{{ anchor }} .vs__intro-link { font-size: 15px; }
+    #{{ anchor }} .vs__nav { display: none; }
+    #{{ anchor }} .vs__divider,
+    #{{ anchor }} .vs__divider--mobile { display: block; margin-top: 28px; }
+    #{{ anchor }} .vs-step { padding: 32px 0 56px; }
+    #{{ anchor }} .vs-step--rip-edges { padding-top: 64px; padding-bottom: 64px; }
+    #{{ anchor }} .vs-step--rip-strip { padding-top: 48px; padding-bottom: 56px; }
+    #{{ anchor }} .vs-step__strip { display: none; }
+    #{{ anchor }} .vs-step__inner,
+    #{{ anchor }} .vs-step--media_right .vs-step__inner { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+    #{{ anchor }} .vs-step__content { display: contents; }
+    #{{ anchor }} .vs-step__head { order: 1; }
+    #{{ anchor }} .vs-step__media,
+    #{{ anchor }} .vs-step--media_right .vs-step__media { order: 2; }
+    #{{ anchor }} .vs-step__list { order: 3; }
+    #{{ anchor }} .vs-step__note { order: 4; }
+    #{{ anchor }} .vs-step__cta { order: 5; }
+    #{{ anchor }} .vs-step__cta .vp-btn { width: 100%; }
+    #{{ anchor }} .vs-step__head .vp-body { font-size: 15px; }
+    #{{ anchor }} .vs-step__media--sm { gap: 12px; }
+    #{{ anchor }} .vs-deco__lines,
+    #{{ anchor }} .vs-deco__light,
+    #{{ anchor }} .vs-deco__tire,
+    #{{ anchor }} .vs-deco__driver { display: none; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Vehicle upgrade steps",
+  "tag": "section",
+  "class": "section-vehicle-steps",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Fields can be overridden per collection with vehicle.* metafields. Use [collection] for the collection title and [vehicle] for the vehicle short name."
+    },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "default": "where-to-start", "info": "The hero's first button jumps here." },
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Tech-Recommended Upgrades", "info": "Metafield: vehicle.intro_eyebrow" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Where to Start", "info": "Metafield: vehicle.intro_title" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Here are some of our techs' recommendations for the [collection], based on the happy responses we've had from customers and the budget you've got to work with.</p>", "info": "Metafield: vehicle.intro_text" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "How to Start Modifying Your Power Wheels" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "checkbox", "id": "show_nav", "label": "Show step jump links", "default": true, "info": "Lists the steps that show on each collection. Hidden on mobile, where the divider shows instead." },
+    { "type": "checkbox", "id": "show_divider", "label": "Show divider under intro", "default": true },
+    { "type": "header", "content": "Shop all button" },
+    { "type": "text", "id": "button_label", "label": "Label", "default": "Shop All [vehicle] Parts" },
+    { "type": "url", "id": "button_link", "label": "Link", "info": "Leave empty to jump to the parts grid (#all-parts)." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "select",
+          "id": "slot",
+          "label": "Metafield slot",
+          "options": [
+            { "value": "1", "label": "Step 1" },
+            { "value": "2", "label": "Step 2" },
+            { "value": "3", "label": "Step 3" },
+            { "value": "4", "label": "Step 4" },
+            { "value": "none", "label": "None (editor content only)" }
+          ],
+          "default": "1",
+          "info": "Reads vehicle.step_N_* metafields and hides when vehicle.hidden_sections includes \"Step N\". The displayed number is automatic."
+        },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Better Motors" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Go Faster" },
+        { "type": "text", "id": "nav_label", "label": "Jump link label", "info": "Defaults to the title. Ignored when the collection sets vehicle.step_N_title." },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "header", "content": "Product cards" },
+        { "type": "product_list", "id": "cards", "label": "Cards", "limit": 4 },
+        {
+          "type": "select",
+          "id": "card_size",
+          "label": "Card style",
+          "options": [
+            { "value": "lg", "label": "Large, stacked" },
+            { "value": "sm", "label": "Small, side by side" }
+          ],
+          "default": "lg"
+        },
+        {
+          "type": "select",
+          "id": "label_style",
+          "label": "Card label colour",
+          "options": [
+            { "value": "dark", "label": "Dark" },
+            { "value": "red", "label": "Red" }
+          ],
+          "default": "dark"
+        },
+        { "type": "header", "content": "Link list" },
+        { "type": "collection_list", "id": "list_collections", "label": "Collections", "limit": 8, "info": "Listed first. Description comes from the collection's custom.short_description metafield." },
+        { "type": "product_list", "id": "list_products", "label": "Products", "limit": 8, "info": "Description comes from the product's custom.short_description metafield." },
+        {
+          "type": "select",
+          "id": "list_style",
+          "label": "List style",
+          "options": [
+            { "value": "stacked", "label": "Description under name" },
+            { "value": "columns", "label": "Name and description side by side" }
+          ],
+          "default": "stacked"
+        },
+        { "type": "richtext", "id": "note", "label": "Callout note" },
+        { "type": "checkbox", "id": "show_button", "label": "Show shop all button", "default": true },
+        { "type": "header", "content": "Layout" },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Cards position",
+          "options": [
+            { "value": "media_left", "label": "Left" },
+            { "value": "media_right", "label": "Right" }
+          ],
+          "default": "media_left"
+        },
+        {
+          "type": "select",
+          "id": "background",
+          "label": "Background",
+          "options": [
+            { "value": "white", "label": "White" },
+            { "value": "light", "label": "Light grey" },
+            { "value": "beige", "label": "Beige" }
+          ],
+          "default": "white"
+        },
+        { "type": "image_picker", "id": "background_image", "label": "Faded background photo", "info": "Metafield: vehicle.step_N_image" },
+        { "type": "header", "content": "Design details (all collections)" },
+        {
+          "type": "select",
+          "id": "rip_style",
+          "label": "Ripped paper",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "edges", "label": "Ripped top and bottom edges" },
+            { "value": "strip", "label": "Torn strip across the bottom" }
+          ],
+          "default": "none"
+        },
+        { "type": "color", "id": "rip_color", "label": "Torn strip colour", "default": "#ffffff", "info": "Usually the colour of the next step." },
+        {
+          "type": "select",
+          "id": "decorations",
+          "label": "Decorations",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "tools", "label": "Tool sketches" }
+          ],
+          "default": "none"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vehicle upgrade steps",
+      "blocks": [
+        { "type": "step", "settings": { "slot": "1", "eyebrow": "Better Motors", "title": "Go Faster", "layout": "media_left", "card_size": "lg" } },
+        { "type": "step", "settings": { "slot": "2", "eyebrow": "Better Batteries", "title": "Run Longer", "layout": "media_right", "card_size": "sm", "background": "light", "decorations": "tools" } },
+        { "type": "step", "settings": { "slot": "3", "eyebrow": "Durability", "title": "Last Longer", "layout": "media_left", "card_size": "lg", "background": "beige", "rip_style": "strip" } },
+        { "type": "step", "settings": { "slot": "4", "eyebrow": "Style", "title": "Accessories", "layout": "media_right", "card_size": "sm", "list_style": "columns" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

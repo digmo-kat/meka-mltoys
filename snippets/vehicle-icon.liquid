@@ -1,0 +1,15 @@
+{%- comment -%}
+  Small inline icons for the vehicle-* sections.
+  Accepts:
+  - name: {String} 'arrow-right' | 'arrow-down' | 'chevron' | 'play'
+{%- endcomment -%}
+{%- case name -%}
+  {%- when 'arrow-right' -%}
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'arrow-down' -%}
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 3v13M4.5 11 10 16.5 15.5 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'chevron' -%}
+    <svg viewBox="0 0 8 8" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 1 5.5 4l-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'play' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>
+{%- endcase -%}
