@@ -1,98 +1,44 @@
-# Jeep Wrangler FAQs from the design. Needs the write_metaobjects scope (GraphiQL installer: tick it if it's listed).
-#
-# Step A: run FaqDefinition. Note "type" and the type of the "answer" field.
-# Step B: run ONE of the two mutations with variables {"type": "<type from step A>"}:
-#   - CreateJeepFaqsRichText  if answer is rich_text_field  (keeps the links)
-#   - CreateJeepFaqsPlainText if answer is multi_line_text_field
-#   Re-running updates the same 9 entries (handles jeep-wrangler-faq-1 … 9) instead of duplicating them.
-#   If step A shows publishable enabled: true, new entries start as drafts and won't show on the site.
-#   Set them to Active in Content > Metaobjects > FAQs, or ask me for the version that publishes them.
-# Step C: copy the 9 ids from the result into the value list in SetJeepFaqs and run it.
+# Jeep Wrangler FAQs from the design (FAQ item entries, published as Active). Needs the write_metaobjects scope.
+# No variables needed.
+# Step 1: run CreateJeepFaqs. Re-running updates the same 9 entries (handles jeep-wrangler-faq-1 … 9) instead of duplicating them.
+# Step 2: copy the 9 ids from the result into the value list in SetJeepFaqs and run it.
 
-query FaqDefinition {
-  metaobjectDefinition(id: "gid://shopify/MetaobjectDefinition/15640985921") {
-    type
-    name
-    fieldDefinitions { key type { name } }
-    capabilities { publishable { enabled } }
-  }
-}
-
-mutation CreateJeepFaqsRichText($type: String!) {
+mutation CreateJeepFaqs {
   faq1: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-1" }
-    metaobject: { fields: [{ key: "question", value: "Can you upgrade a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes. The Wrangler is one of the easiest Power Wheels to upgrade. You can add longer-lasting batteries, stronger motors and gearboxes, lighting, and more speed, and replace stock parts when they wear out.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-1" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Can you upgrade a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes. The Wrangler is one of the easiest Power Wheels to upgrade. You can add longer-lasting batteries, stronger motors and gearboxes, lighting, and more speed, and replace stock parts when they wear out.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq2: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-2" }
-    metaobject: { fields: [{ key: "question", value: "How fast does a Power Wheels Jeep Wrangler go?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"A stock Wrangler has two forward speeds, 2.5 mph and 5 mph, and goes 2.5 mph in reverse.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-2" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "How fast does a Power Wheels Jeep Wrangler go?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"A stock Wrangler has two forward speeds, 2.5 mph and 5 mph, and goes 2.5 mph in reverse.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq3: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-3" }
-    metaobject: { fields: [{ key: "question", value: "How can I get more run time out of the battery?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"An upgraded battery is the simplest fix. The battery in our \"},{\"type\":\"link\",\"url\":\"/products/12-volt-motor-hollow-axle-gearbox-battery-combo-pack\",\"children\":[{\"type\":\"text\",\"value\":\"12v Combo Kit\"}]},{\"type\":\"text\",\"value\":\" gives over 30% more run time than a stock battery, and you can browse more options in \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-upgrade-batteries\",\"children\":[{\"type\":\"text\",\"value\":\"Battery Upgrades\"}]},{\"type\":\"text\",\"value\":\".\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-3" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "How can I get more run time out of the battery?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"An upgraded battery is the simplest fix. The battery in our \"},{\"type\":\"link\",\"url\":\"/products/12-volt-motor-hollow-axle-gearbox-battery-combo-pack\",\"children\":[{\"type\":\"text\",\"value\":\"12v Combo Kit\"}]},{\"type\":\"text\",\"value\":\" gives over 30% more run time than a stock battery, and you can browse more options in \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-upgrade-batteries\",\"children\":[{\"type\":\"text\",\"value\":\"Battery Upgrades\"}]},{\"type\":\"text\",\"value\":\".\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq4: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-4" }
-    metaobject: { fields: [{ key: "question", value: "What should I do if my Jeep's motors or gearboxes wear out?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"You can replace them with stock parts or upgrade to motors and Phoenix gearboxes built to last longer. Our \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-jeep-wrangler-tuned-kits\",\"children\":[{\"type\":\"text\",\"value\":\"Jeep Wrangler Tuned Kits\"}]},{\"type\":\"text\",\"value\":\" are sold as matched pairs, so one purchase covers the whole vehicle.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-4" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "What should I do if my Jeep's motors or gearboxes wear out?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"You can replace them with stock parts or upgrade to motors and Phoenix gearboxes built to last longer. Our \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-jeep-wrangler-tuned-kits\",\"children\":[{\"type\":\"text\",\"value\":\"Jeep Wrangler Tuned Kits\"}]},{\"type\":\"text\",\"value\":\" are sold as matched pairs, so one purchase covers the whole vehicle.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq5: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-5" }
-    metaobject: { fields: [{ key: "question", value: "Can I add lights to a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes, and it's one of the easier upgrades. See our \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-lighting-upgrades\",\"children\":[{\"type\":\"text\",\"value\":\"Lighting Upgrades\"}]},{\"type\":\"text\",\"value\":\" for kits.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-5" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Can I add lights to a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes, and it's one of the easier upgrades. See our \"},{\"type\":\"link\",\"url\":\"/collections/power-wheels-lighting-upgrades\",\"children\":[{\"type\":\"text\",\"value\":\"Lighting Upgrades\"}]},{\"type\":\"text\",\"value\":\" for kits.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq6: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-6" }
-    metaobject: { fields: [{ key: "question", value: "Can I make my Jeep Wrangler faster?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes, with motors and gearboxes rated for the extra voltage. Our combo kits range from about 10% faster to more than double the stock speed. We recommend a \"},{\"type\":\"link\",\"url\":\"/products/brake-reduction-module\",\"children\":[{\"type\":\"text\",\"value\":\"Brake Reduction Module\"}]},{\"type\":\"text\",\"value\":\" with any speed upgrade.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-6" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Can I make my Jeep Wrangler faster?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes, with motors and gearboxes rated for the extra voltage. Our combo kits range from about 10% faster to more than double the stock speed. We recommend a \"},{\"type\":\"link\",\"url\":\"/products/brake-reduction-module\",\"children\":[{\"type\":\"text\",\"value\":\"Brake Reduction Module\"}]},{\"type\":\"text\",\"value\":\" with any speed upgrade.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq7: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-7" }
-    metaobject: { fields: [{ key: "question", value: "Can I use power tool batteries in my Jeep?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"On a stock Jeep, lithium tool batteries burn up the motors, gears, and switches, and run time is usually less than half of stock. The \"},{\"type\":\"link\",\"url\":\"/products/18-20-volt-lithium-battery-motor-gearbox-combo-pack\",\"children\":[{\"type\":\"text\",\"value\":\"18-20v Lithium Combo Kit\"}]},{\"type\":\"text\",\"value\":\" includes a module that protects those parts.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-7" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Can I use power tool batteries in my Jeep?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"On a stock Jeep, lithium tool batteries burn up the motors, gears, and switches, and run time is usually less than half of stock. The \"},{\"type\":\"link\",\"url\":\"/products/18-20-volt-lithium-battery-motor-gearbox-combo-pack\",\"children\":[{\"type\":\"text\",\"value\":\"18-20v Lithium Combo Kit\"}]},{\"type\":\"text\",\"value\":\" includes a module that protects those parts.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq8: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-8" }
-    metaobject: { fields: [{ key: "question", value: "Will these parts fit a Best Choice Products Jeep?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Our Wrangler parts are made for Power Wheels brand Jeeps. For a Best Choice Products Jeep, visit the \"},{\"type\":\"link\",\"url\":\"/collections/best-choice-products-12v-jeep\",\"children\":[{\"type\":\"text\",\"value\":\"BCP 12v Jeep\"}]},{\"type\":\"text\",\"value\":\" or \"},{\"type\":\"link\",\"url\":\"/collections/best-choice-products-12v-angry-jeep\",\"children\":[{\"type\":\"text\",\"value\":\"BCP 12v Angry Jeep\"}]},{\"type\":\"text\",\"value\":\" pages.\"}]}]}" }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-8" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Will these parts fit a Best Choice Products Jeep?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Our Wrangler parts are made for Power Wheels brand Jeeps. For a Best Choice Products Jeep, visit the \"},{\"type\":\"link\",\"url\":\"/collections/best-choice-products-12v-jeep\",\"children\":[{\"type\":\"text\",\"value\":\"BCP 12v Jeep\"}]},{\"type\":\"text\",\"value\":\" or \"},{\"type\":\"link\",\"url\":\"/collections/best-choice-products-12v-angry-jeep\",\"children\":[{\"type\":\"text\",\"value\":\"BCP 12v Angry Jeep\"}]},{\"type\":\"text\",\"value\":\" pages.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
   faq9: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-9" }
-    metaobject: { fields: [{ key: "question", value: "Does upgrading void the warranty?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes. Like modifying a real car, modifying a Power Wheels voids all warranties. See \"},{\"type\":\"link\",\"url\":\"/pages/warranty-return-policy\",\"children\":[{\"type\":\"text\",\"value\":\"Warranty & Returns\"}]},{\"type\":\"text\",\"value\":\" for details on ML Toys parts.\"}]}]}" }] }
-  ) { metaobject { id } userErrors { field message } }
-}
-
-mutation CreateJeepFaqsPlainText($type: String!) {
-  faq1: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-1" }
-    metaobject: { fields: [{ key: "question", value: "Can you upgrade a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "Yes. The Wrangler is one of the easiest Power Wheels to upgrade. You can add longer-lasting batteries, stronger motors and gearboxes, lighting, and more speed, and replace stock parts when they wear out." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq2: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-2" }
-    metaobject: { fields: [{ key: "question", value: "How fast does a Power Wheels Jeep Wrangler go?" }, { key: "answer", value: "A stock Wrangler has two forward speeds, 2.5 mph and 5 mph, and goes 2.5 mph in reverse." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq3: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-3" }
-    metaobject: { fields: [{ key: "question", value: "How can I get more run time out of the battery?" }, { key: "answer", value: "An upgraded battery is the simplest fix. The battery in our 12v Combo Kit gives over 30% more run time than a stock battery, and you can browse more options in Battery Upgrades." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq4: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-4" }
-    metaobject: { fields: [{ key: "question", value: "What should I do if my Jeep's motors or gearboxes wear out?" }, { key: "answer", value: "You can replace them with stock parts or upgrade to motors and Phoenix gearboxes built to last longer. Our Jeep Wrangler Tuned Kits are sold as matched pairs, so one purchase covers the whole vehicle." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq5: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-5" }
-    metaobject: { fields: [{ key: "question", value: "Can I add lights to a Power Wheels Jeep Wrangler?" }, { key: "answer", value: "Yes, and it's one of the easier upgrades. See our Lighting Upgrades for kits." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq6: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-6" }
-    metaobject: { fields: [{ key: "question", value: "Can I make my Jeep Wrangler faster?" }, { key: "answer", value: "Yes, with motors and gearboxes rated for the extra voltage. Our combo kits range from about 10% faster to more than double the stock speed. We recommend a Brake Reduction Module with any speed upgrade." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq7: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-7" }
-    metaobject: { fields: [{ key: "question", value: "Can I use power tool batteries in my Jeep?" }, { key: "answer", value: "On a stock Jeep, lithium tool batteries burn up the motors, gears, and switches, and run time is usually less than half of stock. The 18-20v Lithium Combo Kit includes a module that protects those parts." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq8: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-8" }
-    metaobject: { fields: [{ key: "question", value: "Will these parts fit a Best Choice Products Jeep?" }, { key: "answer", value: "Our Wrangler parts are made for Power Wheels brand Jeeps. For a Best Choice Products Jeep, visit the BCP 12v Jeep or BCP 12v Angry Jeep pages." }] }
-  ) { metaobject { id } userErrors { field message } }
-  faq9: metaobjectUpsert(
-    handle: { type: $type, handle: "jeep-wrangler-faq-9" }
-    metaobject: { fields: [{ key: "question", value: "Does upgrading void the warranty?" }, { key: "answer", value: "Yes. Like modifying a real car, modifying a Power Wheels voids all warranties. See Warranty & Returns for details on ML Toys parts." }] }
+    handle: { type: "faq_item", handle: "jeep-wrangler-faq-9" }
+    metaobject: { capabilities: { publishable: { status: ACTIVE } }, fields: [{ key: "question", value: "Does upgrading void the warranty?" }, { key: "answer", value: "{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"Yes. Like modifying a real car, modifying a Power Wheels voids all warranties. See \"},{\"type\":\"link\",\"url\":\"/pages/warranty-return-policy\",\"children\":[{\"type\":\"text\",\"value\":\"Warranty & Returns\"}]},{\"type\":\"text\",\"value\":\" for details on ML Toys parts.\"}]}]}" }] }
   ) { metaobject { id } userErrors { field message } }
 }
 
