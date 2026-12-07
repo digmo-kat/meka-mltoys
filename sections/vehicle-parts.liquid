@@ -14,12 +14,20 @@
   assign eyebrow = vmf.parts_eyebrow.value | default: section.settings.eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
   assign title = vmf.parts_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
   assign divider_image = vmf.parts_image.value | default: section.settings.divider_image
+  # A JPG is a photo on a white background (no transparency): it gets blended onto the page instead of sitting in a white box.
+  assign divider_is_photo = false
+  if divider_image != blank
+    assign divider_path = divider_image | image_url: width: 10 | split: '?' | first | downcase
+    if divider_path contains '.jpg' or divider_path contains '.jpeg'
+      assign divider_is_photo = true
+    endif
+  endif
   assign anchor = section.settings.anchor_id | default: 'all-parts' | handleize
   assign app_blocks = section.blocks | where: 'type', '@app'
 -%}
 
 {%- unless hidden contains 'All Parts' -%}
-<div class="vp vpp{% if divider_image != blank %} vpp--has-image{% endif %}" id="vpp-{{ section.id }}">
+<div class="vp vpp{% if divider_image != blank %} vpp--has-image{% endif %}{% if divider_is_photo %} vpp--photo{% endif %}" id="vpp-{{ section.id }}">
   {%- if section.settings.show_tire_track or divider_image != blank -%}
     <div class="vpp__divider" aria-hidden="true">
       {%- if section.settings.show_tire_track -%}
@@ -112,9 +120,11 @@
     transform: translateX(-28%);
   }
   #vpp-{{ section.id }} .vpp__vehicle-img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
-  /* Multiply lets vehicle photos on a white background sit on the tracks and sand like a cutout. */
-  #vpp-{{ section.id }} .vpp__vehicle,
-  #vpp-{{ section.id }} .vpp__vehicle-img { mix-blend-mode: multiply; }
+  /* Photos on a white background (JPG) are multiplied onto the page so the white drops away. Cutouts (PNG/WebP)
+     are left alone: multiply would let the tracks and swirl show through the vehicle. The swirl is hidden for
+     photos for the same reason. */
+  #vpp-{{ section.id }}.vpp--photo .vpp__vehicle { mix-blend-mode: multiply; }
+  #vpp-{{ section.id }}.vpp--photo .vpp__swirl { display: none; }
   #vpp-{{ section.id }} .vpp__swirl {
     position: absolute;
     left: -22%;
