@@ -343,6 +343,11 @@
     z-index: 0;
   }
   .sfaq-track img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Desktop: pivot well above the bottom edge so the track runs down through the empty space under the heading
+     instead of falling out of the (overflow-hidden) section. Fixed px so opening an answer doesn't move it. */
+  @media (min-width: 990px) {
+    .sfaq-track { bottom: 520px; }
+  }
 
   /* ── Split layout: head left, questions right ── */
   @media (min-width: 990px) {
