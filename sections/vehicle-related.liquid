@@ -2,6 +2,7 @@
   Vehicle landing page: "Upgrades for Other … Vehicles".
   Source: vehicle.related_vehicles metafield (list of collections) → the Collections setting.
   Card name uses each collection's vehicle.short_name metafield when set.
+  Card image is the vehicle cutout: vehicle.parts_image → vehicle.hero_image → the collection image.
 {%- endcomment -%}
 {{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
 
@@ -31,7 +32,13 @@
         {%- if item.id == collection.id -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign v_name = item.metafields.vehicle.short_name.value | default: item.title
-          assign v_image = item.image | default: item.featured_image
+          assign v_image = item.metafields.vehicle.parts_image.value
+          if v_image == blank
+            assign v_image = item.metafields.vehicle.hero_image.value
+          endif
+          if v_image == blank
+            assign v_image = item.image | default: item.featured_image
+          endif
         -%}
         <li>
           <a href="{{ item.url }}" class="vp-card vr-card">

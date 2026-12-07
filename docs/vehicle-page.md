@@ -47,7 +47,7 @@ Step numbers are assigned to the steps that render, so hiding Step 2 makes Last 
 | Overview | `overview_title`, `overview_text`, `overview_themes`, `overview_image`, `overview_specs` ("Label: Value" per line) |
 | Guides | `guides_tag` (blog tag to pull articles by) |
 | FAQs | `faq_title`, `faqs` (existing FAQ metaobjects, same as product pages) |
-| Other vehicles | `related_vehicles` |
+| Other vehicles | `related_vehicles` (each card shows that collection's `parts_image`, else `hero_image`, else its collection image) |
 
 Also used: product `custom.short_description` (list descriptions), product `custom.card_label` (card tag, defaults to product type),
 collection `custom.short_description`, article `custom.card_label`.
