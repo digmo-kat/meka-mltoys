@@ -1,0 +1,20 @@
+# Step 1 of 2: look up the file IDs of the Power Wheels vehicle images used on /pages/upgrades-by-vehicle.
+# Run this, then paste the JSON result back to Claude to get step 2 (sets vehicle.parts_image on each collection).
+# The last two aliases look for other cutouts ("cutout" in the name) and a Hurricane image, which that page lacks.
+query PowerWheelsVehicleImageIds {
+  arcticCat: files(first: 3, query: "filename:\"vehicle-power-wheels-arctic-cat-800px.jpg\"") { nodes { ...F } }
+  atv: files(first: 3, query: "filename:\"vehicle-power-wheels-quad-800px_7d3cd6b7-51a8-44d4-bbcc-8eee294ce037.jpg\"") { nodes { ...F } }
+  bajaExtreme: files(first: 3, query: "filename:\"vehicle-power-wheels-baja-extreme-800px.jpg\"") { nodes { ...F } }
+  bajaTrailster: files(first: 3, query: "filename:\"vehicle-power-wheels-baja-trailster-800px.jpg\"") { nodes { ...F } }
+  escalade: files(first: 3, query: "filename:\"vehicle-power-wheels-cadillac-escalade-800px_600x_cutout_1.png\"") { nodes { ...F } }
+  duneRacer: files(first: 3, query: "filename:\"vehicle0-power-wheels-dune-racer-800px.jpg\"") { nodes { ...F } }
+  f150: files(first: 3, query: "filename:\"vehicle-power-wheels-ford-F-150-800px_600x_641f9ad5-a8a7-48e1-a825-09b46c24c1da.webp\"") { nodes { ...F } }
+  mustang: files(first: 3, query: "filename:\"vehicle-power-wheels-ford-mustang-800px.jpg\"") { nodes { ...F } }
+  hotWheelsRacer: files(first: 3, query: "filename:\"vehicle-power-wheels-hot-wheels-racer-800px.jpg\"") { nodes { ...F } }
+  kfx: files(first: 3, query: "filename:\"vehicle-power-wheels-kawasaki-KFX.jpg\"") { nodes { ...F } }
+  lightningMcQueen: files(first: 3, query: "filename:\"vehicle-power-wheels-lightning-mcqueen-800px.jpg\"") { nodes { ...F } }
+  porscheGt3: files(first: 3, query: "filename:\"vehicle-power-wheels-porsche-GT3-800px.jpg\"") { nodes { ...F } }
+  cutouts: files(first: 50, query: "cutout") { nodes { ...F } }
+  hurricane: files(first: 10, query: "hurricane") { nodes { ...F } }
+}
+fragment F on File { id ... on MediaImage { image { url width height } } }
