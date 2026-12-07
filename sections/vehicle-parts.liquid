@@ -88,7 +88,11 @@
     height: 220px;
     margin-top: -40px;
   }
-  #vpp-{{ section.id }}.vpp--has-image .vpp__divider { height: 300px; }
+  /* With a vehicle image the divider takes the image's height, and the sand panel rises 200px behind it,
+     so any image shape clears the heading. */
+  #vpp-{{ section.id }}.vpp--has-image .vpp__divider { height: auto; }
+  #vpp-{{ section.id }}.vpp--has-image .vpp__vehicle { position: relative; }
+  #vpp-{{ section.id }}.vpp--has-image .vpp__body { margin-top: -200px; padding-top: 264px; }
   #vpp-{{ section.id }} .vpp__track {
     position: absolute;
     left: -4%;
@@ -119,15 +123,14 @@
   #vpp-{{ section.id }} .vpp__body {
     position: relative;
     background: var(--vp-sand);
-    padding: 150px 0 96px;
+    padding: 96px 0;
   }
-  #vpp-{{ section.id }}:not(.vpp--has-image) .vpp__body { padding-top: 96px; }
   #vpp-{{ section.id }} .vpp__head {
     display: flex;
     flex-direction: column;
     gap: 14px;
     max-width: 960px;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
     scroll-margin-top: 100px;
   }
   #vpp-{{ section.id }} .vpp__text { max-width: 720px; }
@@ -136,11 +139,10 @@
 
   @media (max-width: 989px) {
     #vpp-{{ section.id }} .vpp__divider { height: 140px; margin-top: 0; }
-    #vpp-{{ section.id }}.vpp--has-image .vpp__divider { height: 200px; }
     #vpp-{{ section.id }} .vpp__track { height: 120px; top: 20px; }
     #vpp-{{ section.id }} .vpp__vehicle { width: 70vw; transform: translateX(-50%); }
-    #vpp-{{ section.id }} .vpp__body { padding: 110px 0 56px; }
-    #vpp-{{ section.id }}:not(.vpp--has-image) .vpp__body { padding-top: 56px; }
+    #vpp-{{ section.id }} .vpp__body { padding: 56px 0 56px; }
+    #vpp-{{ section.id }}.vpp--has-image .vpp__body { margin-top: -80px; padding-top: 120px; }
     #vpp-{{ section.id }} .vpp__head { margin-bottom: 24px; }
   }
 </style>

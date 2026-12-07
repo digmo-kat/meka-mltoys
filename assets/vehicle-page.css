@@ -348,6 +348,9 @@
   color: var(--vp-ink);
 }
 
+/* Searchanise pads collection pages 110px at the top; the section heading already gives the space. */
+.vpp #snize_results.snize-collection-mode { padding-top: 0 !important; }
+
 /* Layout: filters card left, toolbar + products right */
 @media (min-width: 990px) {
   .vpp #snize_results.snize-search-results {
