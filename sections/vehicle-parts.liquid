@@ -112,6 +112,9 @@
     transform: translateX(-28%);
   }
   #vpp-{{ section.id }} .vpp__vehicle-img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+  /* Multiply lets vehicle photos on a white background sit on the tracks and sand like a cutout. */
+  #vpp-{{ section.id }} .vpp__vehicle,
+  #vpp-{{ section.id }} .vpp__vehicle-img { mix-blend-mode: multiply; }
   #vpp-{{ section.id }} .vpp__swirl {
     position: absolute;
     left: -22%;

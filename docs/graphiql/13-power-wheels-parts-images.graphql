@@ -1,0 +1,37 @@
+# Step 2 of 2: set vehicle.parts_image on the 13 Power Wheels vehicle collections (Jeep Wranglers already has one).
+# Shown above the parts grid and on the "Upgrades for Other Power Wheels Vehicles" cards.
+# 800px photos where they exist (white background blends away in the theme); small cutouts for Escalade, F-150 and
+# Hurricane, which have no 800px image. Upload a larger cutout later and swap the id to sharpen those three.
+mutation PowerWheelsPartsImages {
+  metafieldsSet(metafields: [
+    # Arctic Cat: vehicle-power-wheels-arctic-cat-800px.jpg
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110242939201" },
+    # ATV Quads: vehicle-power-wheels-quad-800px_….jpg
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/37263099003201" },
+    # Baja Extreme: vehicle-power-wheels-baja-extreme-800px.jpg
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110315815233" },
+    # Baja Trailster: vehicle-power-wheels-baja-trailster-800px.jpg
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110348026177" },
+    # Cadillac Escalade: vehicle-power-wheels-cadillac-escalade-800px_600x_cutout_1.png (184px cutout)
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/53073076781377" },
+    # Dune Racer: vehicle0-power-wheels-dune-racer-800px.jpg
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110494204225" },
+    # Ford F-150: vehicle-power-wheels-ford-F-150-800px_600x_….webp (171px cutout)
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/53431320969537" },
+    # Ford Mustang: vehicle-power-wheels-ford-mustang-800px.jpg
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110647034177" },
+    # Hot Wheels Racer: vehicle-power-wheels-hot-wheels-racer-800px.jpg
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110676132161" },
+    # Jeep Hurricane: hurricane_cutout.png (171px cutout)
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/53431341842753" },
+    # Kawasaki KFX: vehicle-power-wheels-kawasaki-KFX.jpg
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/37185818886465" },
+    # Lightning McQueen: vehicle-power-wheels-lightning-mcqueen-800px.jpg
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110803632449" },
+    # Porsche GT3: vehicle-power-wheels-porsche-GT3-800px.jpg
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "parts_image", type: "file_reference", value: "gid://shopify/MediaImage/36110836040001" }
+  ]) {
+    metafields { owner { ... on Collection { handle } } key value }
+    userErrors { field message code }
+  }
+}

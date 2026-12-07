@@ -20,6 +20,7 @@ Built from Figma "Product Pages" › PDFv2 (node 45:2205). Template: `templates/
    File 11 undoes D (back to the default collection template) if it was run too early.
    File 12 looks up the file IDs of the vehicle images on /pages/upgrades-by-vehicle; its results feed a
    `metafieldsSet` that fills `vehicle.parts_image` (the cutout used above the parts grid and on Other Vehicles cards).
+   File 13 is that `metafieldsSet` for the 13 Power Wheels collections.
 2. In admin, set each vehicle collection's **Theme template** to `vehicle`.
 3. Fill the collection's metafields. Anything left empty falls back to the theme editor content (the design copy).
 
