@@ -1,0 +1,18 @@
+# Undo operation D of 10-power-wheels-content.graphql: put the 13 Power Wheels vehicle collections back on the
+# default collection template (templateSuffix "" = templates/collection.json). Metafields are untouched, and the
+# pages can still be previewed with ?view=vehicle.
+mutation PowerWheelsUseDefaultTemplate {
+  arcticCat: collectionUpdate(input: { id: "gid://shopify/Collection/476260794689", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  atv: collectionUpdate(input: { id: "gid://shopify/Collection/484649173313", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  bajaExtreme: collectionUpdate(input: { id: "gid://shopify/Collection/476260565313", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  bajaTrailster: collectionUpdate(input: { id: "gid://shopify/Collection/478486921537", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  escalade: collectionUpdate(input: { id: "gid://shopify/Collection/476260663617", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  duneRacer: collectionUpdate(input: { id: "gid://shopify/Collection/478487085377", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  f150: collectionUpdate(input: { id: "gid://shopify/Collection/476260598081", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  mustang: collectionUpdate(input: { id: "gid://shopify/Collection/478487249217", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  hotWheelsRacer: collectionUpdate(input: { id: "gid://shopify/Collection/476261613889", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  hurricane: collectionUpdate(input: { id: "gid://shopify/Collection/476260827457", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  kfx: collectionUpdate(input: { id: "gid://shopify/Collection/476260696385", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  lightningMcQueen: collectionUpdate(input: { id: "gid://shopify/Collection/478519001409", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+  porscheGt3: collectionUpdate(input: { id: "gid://shopify/Collection/478519132481", templateSuffix: "" }) { collection { handle templateSuffix } userErrors { field message } }
+}
