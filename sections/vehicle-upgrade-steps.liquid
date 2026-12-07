@@ -299,8 +299,9 @@
   #{{ anchor }} .vs-step--rip-edges { padding-top: 120px; padding-bottom: 120px; margin: 24px 0; }
   #{{ anchor }} .vs-step--rip-strip { padding-top: 104px; padding-bottom: 230px; }
   #{{ anchor }} .vs-step__strip .vp-rip { bottom: 110px; z-index: 4; }
-  /* Cards dip into the torn strip (as in the design); the text column stays clear of it. */
+  /* Cards dip into the torn strip and sit on top of it; the text column stays clear of it. */
   #{{ anchor }} .vs-step--rip-strip .vs-step__media { margin-bottom: -120px; align-self: start; }
+  #{{ anchor }} .vs-step--rip-strip .vs-step__inner { z-index: 5; }
   #{{ anchor }} .vs-step + .vs-step--bg-light,
   #{{ anchor }} .vs-step--bg-light + .vs-step { padding-top: 104px; }
   #{{ anchor }} .vs-step--bg-beige .vp-note { background: #fff; }
