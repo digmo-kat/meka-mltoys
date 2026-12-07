@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -29,15 +38,20 @@
             "slot": "1",
             "eyebrow": "Better Motors",
             "title": "Go Faster",
+            "nav_label": "",
             "text": "<p>Speed comes from more voltage paired with motors and gearboxes built to handle it. Each kit includes everything that has to change together.</p>",
+            "cards": [],
             "card_size": "lg",
             "label_style": "red",
+            "list_collections": [],
+            "list_products": [],
             "list_style": "stacked",
             "note": "<p>Add a <a href=\"/products/brake-reduction-module\" title=\"Brake Reduction Module\"><strong>Brake Reduction Module</strong></a> with any speed upgrade.</p>",
             "show_button": true,
             "layout": "media_left",
             "background": "white",
             "rip_style": "none",
+            "rip_color": "#ffffff",
             "decorations": "none"
           }
         },
@@ -47,15 +61,20 @@
             "slot": "2",
             "eyebrow": "Better Batteries",
             "title": "Run Longer",
+            "nav_label": "",
             "text": "<p>A better battery is the simplest way to get more time between charges.</p><p>Thinking about power tool batteries? On a stock [vehicle] they usually cut run time to less than half and burn up the motors, gears, and switches.</p>",
+            "cards": [],
             "card_size": "sm",
             "label_style": "dark",
+            "list_collections": [],
+            "list_products": [],
             "list_style": "stacked",
             "note": "",
             "show_button": true,
             "layout": "media_right",
             "background": "light",
             "rip_style": "none",
+            "rip_color": "#ffffff",
             "decorations": "tools"
           }
         },
@@ -63,11 +82,15 @@
           "type": "step",
           "settings": {
             "slot": "3",
-            "eyebrow": "Durability",
-            "title": "Last Longer",
+            "eyebrow": "Lighting Options",
+            "title": "Light It Up",
+            "nav_label": "",
             "text": "<p>Stock motors and gearboxes wear out, especially with heavy use. Our Phoenix gearboxes were designed specifically for high-speed ride-on use, and our staged motor and gearbox kits come as matched pairs, so one purchase covers the whole [vehicle].</p>",
+            "cards": [],
             "card_size": "lg",
             "label_style": "dark",
+            "list_collections": [],
+            "list_products": [],
             "list_style": "stacked",
             "note": "<p>Not sure which stage fits? Read <a href=\"/pages/staged-motor-gearboxes-explained\" title=\"Staged Motor/Gearboxes Explained\"><strong>Staged Motor/Gearboxes Explained</strong></a>.</p>",
             "show_button": true,
@@ -84,7 +107,9 @@
             "slot": "4",
             "eyebrow": "Style",
             "title": "Accessories",
+            "nav_label": "",
             "text": "<p>Accessories are where the [vehicle] starts to look like your kid's own. Add lights, swap in fresh tires and wheels, and finish it with new decals.</p>",
+            "cards": [],
             "card_size": "sm",
             "label_style": "dark",
             "list_collections": [
@@ -93,12 +118,14 @@
               "stickers",
               "other-cool-upgrades"
             ],
+            "list_products": [],
             "list_style": "columns",
             "note": "",
             "show_button": true,
             "layout": "media_right",
             "background": "white",
             "rip_style": "none",
+            "rip_color": "#ffffff",
             "decorations": "none"
           }
         }
@@ -239,6 +266,7 @@
       "settings": {
         "eyebrow": "Upgrades by Vehicle",
         "title": "Upgrades for Other Power Wheels Vehicles",
+        "collections": [],
         "card_subtext": "Shop upgrades",
         "button_label": "Shop By Vehicle",
         "button_link": "shopify://pages/upgrades-by-vehicle"
