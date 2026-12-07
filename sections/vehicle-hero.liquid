@@ -145,9 +145,12 @@
   #vh-{{ section.id }} .vh__media {
     position: absolute;
     top: 0;
-    right: 0;
     bottom: 0;
-    left: max(44%, calc(var(--vp-gutter) + 540px));
+    /* Same 1440px frame as .vp-container: past that width the image stays beside the text instead of
+       drifting to the window edge. --vh-side is the empty margin either side of the frame. */
+    --vh-side: max(0px, (100% - 1440px) / 2);
+    left: calc(var(--vh-side) + max(min(100%, 1440px) * 0.44, var(--vp-gutter) + 540px));
+    right: var(--vh-side);
     z-index: 1;
   }
   #vh-{{ section.id }} .vh__media img {
@@ -155,7 +158,7 @@
     height: 100%;
     display: block;
   }
-  #vh-{{ section.id }} .vh__media--contain img { object-fit: contain; object-position: right center; padding: 48px 0 40px; }
+  #vh-{{ section.id }} .vh__media--contain img { object-fit: contain; object-position: left center; padding: 48px 0 40px; }
   #vh-{{ section.id }} .vh__media--cover img {
     object-fit: cover;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
