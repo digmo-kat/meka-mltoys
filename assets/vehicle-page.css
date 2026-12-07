@@ -449,8 +449,10 @@
   color: var(--vp-muted) !important;
   vertical-align: super;
 }
-.vpp .snize-custom-images { margin-top: 18px !important; display: grid; gap: 12px; }
-.vpp .snize-custom-images img { display: block; width: 100%; height: auto; border-radius: 10px; }
+/* Searchanise sidebar promo images ("custom images"): hidden on vehicle pages.
+   The mobile filter panel is appended to <body>, outside .vpp. */
+.vpp .snize-custom-images,
+body:has(.vpp) .snize-custom-images { display: none !important; }
 
 /* Toolbar: result count, view toggle, sort */
 .vpp .snize-horizontal-wrapper { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; }
