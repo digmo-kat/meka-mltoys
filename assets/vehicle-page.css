@@ -516,13 +516,16 @@ body:has(.vpp) .snize-product-filters-price-symbol { display: none !important; }
 
 /* Live values above the handles (Searchanise's own pointer labels, which it keeps updated while dragging).
    Small and grey so the min/max scale under the bar stays the main reading. Each label hangs outward from its
-   handle (low to the left, high to the right) so close handles don't stack the numbers on top of each other. */
+   handle (low to the left, high to the right) so close handles don't stack the numbers on top of each other.
+   Searchanise places a label at (handle centre - label width / 2) and measures the width as 0 while the Price
+   section is collapsed, so the box is fixed at width 0: its left is then always the handle centre, and the text
+   overflows from there (flex-end makes the low one overflow to the left). */
 :is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .snize-price-range-slider { padding-top: 26px !important; }
 :is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .back-bar .pointer-label {
-  display: block !important;
+  display: flex !important;
   position: absolute !important;
   top: -27px !important;
-  width: auto !important;
+  width: 0 !important;
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -533,8 +536,8 @@ body:has(.vpp) .snize-product-filters-price-symbol { display: none !important; }
   white-space: nowrap;
   pointer-events: none;
 }
-:is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .pointer.low + .pointer-label { transform: translateX(calc(-100% + 3px)) !important; }
-:is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .pointer.high + .pointer-label { transform: translateX(-3px) !important; }
+:is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .pointer.low + .pointer-label { justify-content: flex-end; transform: translateX(3px) !important; }
+:is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .pointer.high + .pointer-label { justify-content: flex-start; transform: translateX(-3px) !important; }
 /* A handle resting at the end of the bar already has its number in the scale below. */
 :is(.vpp #snize_results, body:has(.vpp) #snize-modal-mobile-filters-dialog) .snize-price-range .pointer.low[style*="left: 0px"] + .pointer-label { visibility: hidden; }
 
