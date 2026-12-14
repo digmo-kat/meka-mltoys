@@ -90,7 +90,10 @@
 </div>
 
 <style>
-  #vpp-{{ section.id }} { background: #fff; margin-bottom: -30px; }
+  #vpp-{{ section.id }} { background: #fff; }
+  @media (min-width: 990px) {
+    #vpp-{{ section.id }} { margin-bottom: -30px; }
+  }
   #vpp-{{ section.id }} .vpp__divider {
     position: relative;
     height: 220px;
