@@ -373,10 +373,22 @@
     margin: 0 !important;
     position: sticky;
     top: 120px;
+    /* A tall filter list scrolls inside the card, so every filter is reachable without scrolling past the
+       whole product grid first. */
+    max-height: calc(100vh - 140px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
   .vpp #snize_results > .snize-search-results-main-content { grid-area: main; margin: 0 !important; width: auto !important; float: none !important; }
   .vpp #snize_results > .snize-pagination { grid-area: pages; }
 }
+
+/* Searchanise sizes the grid wrapper and list wider than their column (about 60px), which pushed the last
+   product column past the container edge and left the section looking off-centre. */
+.vpp #snize-search-results-grid-mode,
+.vpp ul.snize-search-results-content { width: auto !important; max-width: 100% !important; }
 
 /* Filters card */
 .vpp .snize-filters-sidebar {

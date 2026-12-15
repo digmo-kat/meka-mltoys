@@ -1,0 +1,32 @@
+# Vehicle maker for the "Upgrades for Other … Vehicles" cards: the line under each vehicle name
+# (was "Shop upgrades" on every card). Run A once, then B. IDs are for the live store.
+# For other brands later (Peg Perego, Best Choice Products, …) set the same field on those collections.
+# A collection without it falls back to the section's "Card subtext" setting.
+
+# A. Definition (a TAKEN userError means it already exists; that's fine)
+mutation CreateVehicleManufacturerDefinition {
+  metafieldDefinitionCreate(definition: { ownerType: COLLECTION, namespace: "vehicle", key: "manufacturer", name: "Vehicle · Manufacturer", type: "single_line_text_field", description: "Brand that makes the vehicle, e.g. \"Power Wheels\". Shown under the vehicle name on other vehicle pages.", validations: [], pin: true }) { createdDefinition { id namespace key } userErrors { field message code } }
+}
+
+# B. Power Wheels for the 14 Power Wheels vehicle collections
+mutation PowerWheelsManufacturer {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" },
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "manufacturer", type: "single_line_text_field", value: "Power Wheels" }
+  ]) {
+    metafields { key value owner { ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}

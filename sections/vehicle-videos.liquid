@@ -97,7 +97,7 @@
           <article class="vv-card{% if is_short %} vv-card--short{% endif %}" {{ v_attrs }}>
             <div class="vv-card__player" data-yt="{{ yt_id | escape }}">
               {%- if v_thumb != blank -%}
-                {{ v_thumb | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '400, 700, 1000', alt: v_title, class: 'vv-card__poster' }}
+                {{ v_thumb | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 100vw', widths: '400, 700, 1000', alt: v_title, class: 'vv-card__poster' }}
               {%- else -%}
                 <img class="vv-card__poster" src="https://i.ytimg.com/vi/{{ yt_id | escape }}/hqdefault.jpg" alt="{{ v_title | escape }}" loading="lazy" width="480" height="360">
               {%- endif -%}
@@ -180,8 +180,9 @@
   #vv-{{ section.id }} .vv__text a { color: #fff; }
   #vv-{{ section.id }} .vv__subscribe { flex-shrink: 0; border-color: #fff; box-shadow: none; }
 
-  #vv-{{ section.id }} .vv__grid { display: flex; gap: 24px; align-items: flex-start; }
-  #vv-{{ section.id }} .vv-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  /* Three videos to a row; with fewer, the row stays centred at the same card size. */
+  #vv-{{ section.id }} .vv__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; align-items: flex-start; }
+  #vv-{{ section.id }} .vv-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   #vv-{{ section.id }} .vv-card__player {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -220,8 +221,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 72px;
-    height: 72px;
+    width: 60px;
+    height: 60px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     border: 4px solid var(--vp-navy);
@@ -235,12 +236,12 @@
     transition: transform 0.15s ease;
   }
   #vv-{{ section.id }} .vv-card__play:hover { transform: translate(-50%, -50%) scale(1.06); }
-  #vv-{{ section.id }} .vv-card__play svg { width: 28px; height: 28px; margin-left: 3px; }
+  #vv-{{ section.id }} .vv-card__play svg { width: 24px; height: 24px; margin-left: 3px; }
   #vv-{{ section.id }} .vv-card__title {
     margin: 0;
     font-family: var(--vp-font-head);
     font-weight: 700;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.25;
     color: #fff;
   }

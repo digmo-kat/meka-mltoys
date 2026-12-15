@@ -1,0 +1,120 @@
+# Step changes from the design review (Dec 2026), for all 14 Power Wheels vehicle collections.
+#   Go Faster (step 1):   gains the vehicle's tuned motor/gearbox kit collection (moved from step 3);
+#                         the Escalade, which has none, gets its Stage I and V kits instead.
+#   Light It Up (step 3): lighting products instead of gearboxes: LED Lighting Kit + Warning Light Kit cards,
+#                         then the Lighting Upgrades collection, Emergency Light Kit, Rock Lights, Underglow.
+#   Accessories (step 4): Brake Reduction Module card replaces the Warning Light Kit (now in step 3).
+# Step eyebrows, text, notes and the Accessories list live in templates/collection.vehicle.json (theme).
+# IDs are for the live store. Run A, then B. Safe to re-run: metafieldsSet overwrites.
+
+# A. Lighting products: card tag and one-line list description
+mutation LightingProductLabels {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Product/8845254459713", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Bright LEDs that wire in without soldering and won't cut run time. Add as many lights as you like." },
+    { ownerId: "gid://shopify/Product/8845254459713", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Lights" },
+    { ownerId: "gid://shopify/Product/8845233291585", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Six red and blue LED strobes with three flash patterns, for a fire or police ride-on." },
+    { ownerId: "gid://shopify/Product/8845233291585", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Lights" },
+    { ownerId: "gid://shopify/Product/8845216678209", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Six amber LED strobes with three flash patterns. Mounts with tape or screws." },
+    { ownerId: "gid://shopify/Product/9655188750657", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "Four LED strips that light up the wheels from above. Plugs into the LED Lighting Kit." },
+    { ownerId: "gid://shopify/Product/9655188750657", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Lights" },
+    { ownerId: "gid://shopify/Product/8845223002433", namespace: "custom", key: "short_description", type: "multi_line_text_field", value: "LED strips that make the underside glow as it drives. Plugs into the LED Lighting Kit." },
+    { ownerId: "gid://shopify/Product/8845223002433", namespace: "custom", key: "card_label", type: "single_line_text_field", value: "Lights" }
+  ]) {
+    metafields { key namespace owner { ... on Product { handle } } }
+    userErrors { field message code }
+  }
+}
+
+# B. Step products for each vehicle collection (one call; 14 collections)
+mutation PowerWheelsStepProducts {
+  metafieldsSet(metafields: [
+    # Power Wheels Jeep Wrangler
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259713345\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845217431873\"]" },
+    # Power Wheels Arctic Cat
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259549505\"]" },
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260794689", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/15395908190529\"]" },
+    # Power Wheels ATV
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/484908466497\"]" },
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/484649173313", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845223625025\"]" },
+    # Power Wheels Baja Extreme
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/478535221569\"]" },
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260565313", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845249446209\"]" },
+    # Power Wheels Baja Trailster
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/478535287105\"]" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/15395908190529\"]" },
+    # Power Wheels Cadillac Escalade
+    # No tuned-kit collection for the Escalade: its Stage I and Stage V kits move from step 3 into the Go Faster list.
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_1_products", type: "list.product_reference", value: "[\"gid://shopify/Product/9089515553089\",\"gid://shopify/Product/10348296995137\",\"gid://shopify/Product/9828495589697\",\"gid://shopify/Product/10348294177089\",\"gid://shopify/Product/8845279592769\",\"gid://shopify/Product/8845293617473\"]" },
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/10293708226881\"]" },
+    # Power Wheels Dune Racer
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476260368705\"]" },
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/478487085377", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845249446209\"]" },
+    # Power Wheels Ford F-150
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259647809\"]" },
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260598081", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845249446209\"]" },
+    # Power Wheels Ford Mustang
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/478535156033\"]" },
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/478487249217", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/10072765923649\"]" },
+    # Power Wheels Hot Wheels Racer
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476261581121\"]" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/9956265230657\"]" },
+    # Power Wheels Jeep Hurricane
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259680577\"]" },
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845242106177\"]" },
+    # Power Wheels Kawasaki KFX
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476260204865\"]" },
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/476260696385", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/9159264764225\"]" },
+    # Power Wheels Lightning McQueen
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/478535188801\"]" },
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/478519001409", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/10293663334721\"]" },
+    # Power Wheels Porsche GT3
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/478535123265\"]" },
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/478519132481", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/8845269926209\"]" }
+  ]) {
+    metafields { key owner { ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}

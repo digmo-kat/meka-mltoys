@@ -13,7 +13,12 @@
 
   assign eyebrow = vmf.parts_eyebrow.value | default: section.settings.eyebrow | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
   assign title = vmf.parts_title.value | default: section.settings.title | replace: '[collection]', coll_title | replace: '[vehicle]', vehicle_name
-  assign divider_image = vmf.parts_image.value | default: section.settings.divider_image
+  # The vehicle above the grid can be switched off for every collection (Show vehicle image). vehicle.parts_image
+  # still feeds the "Other vehicles" cards either way.
+  assign divider_image = nil
+  if section.settings.show_vehicle
+    assign divider_image = vmf.parts_image.value | default: section.settings.divider_image
+  endif
   # A JPG is a photo on a white background (no transparency): it gets blended onto the page instead of sitting in a white box.
   assign divider_is_photo = false
   if divider_image != blank
@@ -180,6 +185,7 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every upgrade and replacement part for the [collection]. Filter by category to find what you need.</p>", "info": "Metafield: vehicle.parts_text" },
     { "type": "range", "id": "products_per_page", "label": "Products per page (no app block)", "min": 8, "max": 48, "step": 4, "default": 16 },
     { "type": "header", "content": "Divider vehicle" },
+    { "type": "checkbox", "id": "show_vehicle", "label": "Show vehicle image", "default": true, "info": "Turn off when the image would repeat the hero's vehicle. Applies to every collection on this template." },
     { "type": "image_picker", "id": "divider_image", "label": "Fallback vehicle image", "info": "Cut-out PNG that sits over the tire tracks. Metafield: vehicle.parts_image" },
     { "type": "header", "content": "Design details (all collections)" },
     { "type": "checkbox", "id": "show_tire_track", "label": "Show tire track background", "default": true },

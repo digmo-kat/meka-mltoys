@@ -2,6 +2,7 @@
   Vehicle landing page: "Upgrades for Other … Vehicles".
   Source: vehicle.related_vehicles metafield (list of collections) → the Collections setting.
   Card name uses each collection's vehicle.short_name metafield when set.
+  Card subtext is the vehicle's maker (vehicle.manufacturer, e.g. "Power Wheels"), else the Card subtext setting.
   Card image is the vehicle cutout: vehicle.parts_image → vehicle.hero_image → the collection image.
 {%- endcomment -%}
 {{ 'vehicle-page.css' | asset_url | stylesheet_tag }}
@@ -32,6 +33,7 @@
         {%- if item.id == collection.id -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign v_name = item.metafields.vehicle.short_name.value | default: item.title
+          assign v_sub = item.metafields.vehicle.manufacturer.value | default: section.settings.card_subtext
           assign v_image = item.metafields.vehicle.parts_image.value
           if v_image == blank
             assign v_image = item.metafields.vehicle.hero_image.value
@@ -52,7 +54,7 @@
             <div class="vr-card__body">
               <span class="vr-card__text">
                 <span class="vr-card__name">{{ v_name | escape }}</span>
-                <span class="vr-card__sub">{{ section.settings.card_subtext | escape }}</span>
+                {%- if v_sub != blank -%}<span class="vr-card__sub">{{ v_sub | escape }}</span>{%- endif -%}
               </span>
               <span class="vr-card__arrow">{% render 'vehicle-icon', name: 'arrow-right' %}</span>
             </div>
@@ -141,7 +143,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Upgrades by Vehicle" },
     { "type": "text", "id": "title", "label": "Title", "default": "Upgrades for Other Power Wheels Vehicles" },
     { "type": "collection_list", "id": "collections", "label": "Fallback vehicles", "limit": 8 },
-    { "type": "text", "id": "card_subtext", "label": "Card subtext", "default": "Shop upgrades" },
+    { "type": "text", "id": "card_subtext", "label": "Card subtext", "default": "Shop upgrades", "info": "Shown when a vehicle has no vehicle.manufacturer metafield." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop By Vehicle" },
     { "type": "url", "id": "button_link", "label": "Button link" }
   ],

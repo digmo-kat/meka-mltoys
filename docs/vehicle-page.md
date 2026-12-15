@@ -21,6 +21,9 @@ Built from Figma "Product Pages" › PDFv2 (node 45:2205). Template: `templates/
    File 12 looks up the file IDs of the vehicle images on /pages/upgrades-by-vehicle; its results feed a
    `metafieldsSet` that fills `vehicle.parts_image` (the cutout used above the parts grid and on Other Vehicles cards).
    File 13 is that `metafieldsSet` for the 13 Power Wheels collections.
+   File 14 (Dec 2026 review) reshuffles step products on all 14 Power Wheels collections: tuned motor/gearbox kits
+   move to Go Faster, Light It Up gets lighting products, the Brake Reduction Module moves to Accessories.
+   File 15 creates `vehicle.manufacturer` and sets "Power Wheels" on the 14 collections (Other Vehicles card subtext).
 2. In admin, set each vehicle collection's **Theme template** to `vehicle`.
 3. Fill the collection's metafields. Anything left empty falls back to the theme editor content (the design copy).
 
@@ -41,11 +44,11 @@ Step numbers are assigned to the steps that render, so hiding Step 2 makes Last 
 
 | Area | Keys |
 | --- | --- |
-| General | `short_name`, `hidden_sections` |
+| General | `short_name`, `hidden_sections`, `manufacturer` (shown under the name on other vehicles' cards) |
 | Hero | `hero_title`, `hero_subtitle`, `hero_text` (defaults to collection description), `hero_image` (defaults to collection image) |
 | Where to Start | `intro_eyebrow`, `intro_title`, `intro_text` |
 | Step N (1–4) | `step_N_eyebrow`, `step_N_title`, `step_N_text`, `step_N_cards` (products → picture cards), `step_N_products` (products → linked list), `step_N_collections` (collections → linked list), `step_N_note`, `step_N_image` |
-| All Parts | `parts_eyebrow`, `parts_title`, `parts_text`, `parts_image` |
+| All Parts | `parts_eyebrow`, `parts_title`, `parts_text`, `parts_image` (shown above the grid only when the section's "Show vehicle image" is on; it's off so the hero's vehicle isn't repeated) |
 | Videos | `videos_title`, `videos` (existing How-to metaobjects; `/shorts/` links render tall) |
 | Overview | `overview_title`, `overview_text`, `overview_themes`, `overview_image`, `overview_specs` ("Label: Value" per line) |
 | Guides | `guides_tag` (blog tag to pull articles by) |
