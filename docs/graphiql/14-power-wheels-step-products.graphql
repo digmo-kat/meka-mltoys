@@ -5,7 +5,7 @@
 #                         then the Lighting Upgrades collection, Emergency Light Kit, Rock Lights, Underglow.
 #   Accessories (step 4): Brake Reduction Module card replaces the Warning Light Kit (now in step 3).
 # Step eyebrows, text, notes and the Accessories list live in templates/collection.vehicle.json (theme).
-# IDs are for the live store. Run A, then B. Safe to re-run: metafieldsSet overwrites.
+# IDs are for the live store. Run A, then B1, B2 and B3 (Shopify takes at most 25 metafields per call). Safe to re-run: metafieldsSet overwrites.
 
 # A. Lighting products: card tag and one-line list description
 mutation LightingProductLabels {
@@ -25,8 +25,8 @@ mutation LightingProductLabels {
   }
 }
 
-# B. Step products for each vehicle collection (one call; 14 collections)
-mutation PowerWheelsStepProducts {
+# B1. Step products: Jeep Wrangler, Arctic Cat, ATV, Baja Extreme, Baja Trailster (25 metafields)
+mutation PowerWheelsStepProducts1 {
   metafieldsSet(metafields: [
     # Power Wheels Jeep Wrangler
     { ownerId: "gid://shopify/Collection/476260729153", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259713345\"]" },
@@ -57,7 +57,16 @@ mutation PowerWheelsStepProducts {
     { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
     { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
     { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
-    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/15395908190529\"]" },
+    { ownerId: "gid://shopify/Collection/478486921537", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/15395908190529\"]" }
+  ]) {
+    metafields { key owner { ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}
+
+# B2. Step products: Cadillac Escalade, Dune Racer, Ford F-150, Ford Mustang, Hot Wheels Racer (25 metafields)
+mutation PowerWheelsStepProducts2 {
+  metafieldsSet(metafields: [
     # Power Wheels Cadillac Escalade
     # No tuned-kit collection for the Escalade: its Stage I and Stage V kits move from step 3 into the Go Faster list.
     { ownerId: "gid://shopify/Collection/476260663617", namespace: "vehicle", key: "step_1_products", type: "list.product_reference", value: "[\"gid://shopify/Product/9089515553089\",\"gid://shopify/Product/10348296995137\",\"gid://shopify/Product/9828495589697\",\"gid://shopify/Product/10348294177089\",\"gid://shopify/Product/8845279592769\",\"gid://shopify/Product/8845293617473\"]" },
@@ -88,7 +97,16 @@ mutation PowerWheelsStepProducts {
     { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
     { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
     { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_3_products", type: "list.product_reference", value: "[\"gid://shopify/Product/8845233291585\",\"gid://shopify/Product/9655188750657\",\"gid://shopify/Product/8845223002433\"]" },
-    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/9956265230657\"]" },
+    { ownerId: "gid://shopify/Collection/476261613889", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845223297345\",\"gid://shopify/Product/9956265230657\"]" }
+  ]) {
+    metafields { key owner { ... on Collection { handle } } }
+    userErrors { field message code }
+  }
+}
+
+# B3. Step products: Jeep Hurricane, Kawasaki KFX, Lightning McQueen, Porsche GT3 (20 metafields)
+mutation PowerWheelsStepProducts3 {
+  metafieldsSet(metafields: [
     # Power Wheels Jeep Hurricane
     { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_1_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259680577\"]" },
     { ownerId: "gid://shopify/Collection/476260827457", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845254459713\",\"gid://shopify/Product/8845216678209\"]" },
