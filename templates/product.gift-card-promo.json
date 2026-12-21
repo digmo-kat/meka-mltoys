@@ -12,6 +12,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "custom_liquid_kNgakk": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"ml-gc-promo\" style=\"background:#0b1f4d;color:#fff;border-left:6px solid #e31b23;border-radius:8px;padding:14px 18px;margin:12px 0;\"><p style=\"margin:0;font-size:18px;font-weight:700;color:#fff;\">Holiday Sale: 10% Off All Gift Cards</p><p style=\"margin:4px 0 0;font-size:14px;color:#fff;\">Every denomination is 10% off through Christmas Day. Your discount is applied automatically at checkout, and the card keeps its full value. Ends Dec 25 at 11:59 PM ET.</p></div><script>if(Date.now()>Date.UTC(2026,11,26,5,0,0)){document.querySelectorAll('.ml-gc-promo').forEach(function(e){e.style.display='none'});}</script>"
+          }
+        },
         "breadcrumbs_374JWg": {
           "type": "breadcrumbs",
           "settings": {
@@ -137,6 +143,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_kNgakk",
         "breadcrumbs_374JWg",
         "title",
         "judge_me_reviews_preview_badge_ddEEJh",
@@ -304,7 +311,8 @@
             "themeId": "light",
             "autoscroll": true,
             "autoplay": "off",
-            "focus": true
+            "focus": true,
+            "manropeFont": "manrope_n4"
           }
         }
       },
