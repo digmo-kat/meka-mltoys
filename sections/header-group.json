@@ -17,8 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Exclusive ML Toys Fire Truck Vehicle!",
-            "link": "https://www.mltoys.com/products/firetruck-ride-on-vehicle"
+            "text": "Save 10% on ML Toys Gift Cards",
+            "link": "shopify://products/mltoys-store-gift-card"
           }
         }
       },
