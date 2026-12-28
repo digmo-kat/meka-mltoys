@@ -6,6 +6,7 @@
 # Run in this order:
 #   A  RyderContent             page content (20 metafields). Runs on its own.
 #   B  HowToDefinition          look up the How-to definition: copy its id, check its fields.
+#                               (C reads that id from the Variables panel, so the file validates before you have it.)
 #   C  AddHowToTagField         adds a "Tag" field to How-to entries (the vehicle shown on each video card).
 #   D  RyderVideos              creates the 3 videos. Copy the 3 ids it returns.
 #   E  RyderSetVideos           paste those ids and run.
@@ -61,8 +62,9 @@ query HowToDefinition {
 }
 
 # C. Adds a "Tag" text field to How-to entries. Only the vehicle page shows it (small tag on the video card).
-mutation AddHowToTagField {
-  metaobjectDefinitionUpdate(id: "PASTE_HOW_TO_DEFINITION_ID", definition: {
+#    Put B's id in the Variables panel first: {"definitionId": "gid://shopify/MetaobjectDefinition/…"}
+mutation AddHowToTagField($definitionId: ID!) {
+  metaobjectDefinitionUpdate(id: $definitionId, definition: {
     fieldDefinitions: [{ create: { key: "label", name: "Tag", type: "single_line_text_field", description: "Small tag on vehicle page video cards, e.g. the vehicle in the video." } }]
   }) {
     metaobjectDefinition { id fieldDefinitions { key } }
