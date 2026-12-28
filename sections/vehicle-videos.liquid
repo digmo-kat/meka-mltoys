@@ -142,6 +142,7 @@
 </script>
 
 <style>
+  #shopify-section-{{ section.id }}.section-vehicle-videos { margin-bottom: -46px; }
   #vv-{{ section.id }} {
     background: var(--vp-navy);
     color: #fff;
@@ -180,8 +181,9 @@
   #vv-{{ section.id }} .vv__text a { color: #fff; }
   #vv-{{ section.id }} .vv__subscribe { flex-shrink: 0; border-color: #fff; box-shadow: none; }
 
-  /* Three videos to a row; with fewer, the row stays centred at the same card size. */
-  #vv-{{ section.id }} .vv__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; align-items: flex-start; }
+  /* Three videos to a row; with fewer, the row stays centred at the same card size. Cards are centred
+     vertically, so landscape videos sit level with the middle of a tall Short instead of at its top. */
+  #vv-{{ section.id }} .vv__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 24px; align-items: center; }
   #vv-{{ section.id }} .vv-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   #vv-{{ section.id }} .vv-card__player {
     position: relative;
