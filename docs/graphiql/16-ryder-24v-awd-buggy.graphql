@@ -1,0 +1,102 @@
+# Ryder 24v All Wheel Drive Buggy (Collection 636254847297), from the content form CSV export (Dec 2026).
+# IDs are for the live store. Safe to re-run: metafieldsSet and metaobjectUpsert overwrite.
+#
+# Run in this order:
+#   A  RyderContent             page content (15 metafields). Runs on its own.
+#   B  HowToDefinition          look up the How-to definition: copy its id, check its fields.
+#   C  AddHowToTagField         adds a "Tag" field to How-to entries (the vehicle shown on each video card).
+#   D  RyderVideos              creates the 3 videos. Copy the 3 ids it returns.
+#   E  RyderSetVideos           paste those ids and run.
+#
+# Left out on purpose, so these follow the template (theme editor) instead of being frozen here:
+#   - Fields whose CSV value is the template's wording: short name, hero title/subtitle, Where to Start eyebrow
+#     and title, every step eyebrow and title, Step 1 text, All Parts eyebrow/title, Overview title, FAQ title.
+#   - Step 1 eyebrow "Better Motors" and Step 4 text: the form's old defaults. The template now says
+#     "Better Motors and Gearboxes" and has the updated Accessories text.
+#   - Helpful Guides: the CSV's three articles and tags are the template's defaults, so nothing to set.
+#   - Rows marked "example" (Overview themes/specs, FAQs, Other Vehicles) and the placeholder Overview text.
+#     Those sections stay hidden until they have real content.
+#   - Images (hero, parts, overview): empty in the CSV.
+
+# A. Page content
+mutation RyderContent {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "hero_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"The Ryder 24v All Wheel Drive Buggy is one of the easiest ride-ons to fix and upgrade. Give it longer run time, tougher motors and gearboxes, lights, or more speed, and find the stock parts to repair anything that breaks.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "intro_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"By far the most popular upgrade for this vehicle is the Paragon Motor Gearboxes combined with the Titan Speed Control. Be sure to get the 35 amp break when you do this high speed upgrade. For added performance and run time switch to our 12v 9a batteries!\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_1_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/15429885296961\", \"gid://shopify/Product/10046299144513\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_1_products", type: "list.product_reference", value: "[\"gid://shopify/Product/15429885296961\", \"gid://shopify/Product/10046299144513\", \"gid://shopify/Product/10110715167041\", \"gid://shopify/Product/9966415544641\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_1_note", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"Add a \"}, {\"type\": \"link\", \"url\": \"/products/ryder-toys-upgraded-rear-spring-set\", \"children\": [{\"type\": \"text\", \"value\": \"Rear Suspension Upgrade\"}]}, {\"type\": \"text\", \"value\": \" with any speed upgrade.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_2_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"A better battery is the simplest way to get more time between charges. Improving the amperage and the brand-quality of SL can give you 20% more run time than stock. We have better options depending on if your model originally came with 1 24v battery or 2 12v ones.\"}]}, {\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"You can also browse \"}, {\"type\": \"link\", \"url\": \"/collections/power-wheels-upgrade-batteries\", \"children\": [{\"type\": \"text\", \"value\": \"battery upgrades\"}]}, {\"type\": \"text\", \"value\": \" on their own.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_2_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/10110715167041\", \"gid://shopify/Product/15435593285953\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_3_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"No soldering required! Adding our light kits is an entry level electrical job. Depending on your vehicle and where you choose to put the lights, there will be some drilling and/or cutting to do. But it's just plastic... don't let it intimidate you! And if you need any assistance our team is here to support you.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_3_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/9655188750657\", \"gid://shopify/Product/8845223002433\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_3_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259418433\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_3_note", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"Get Inspired with lighting projects other customers have done! \"}, {\"type\": \"link\", \"url\": \"/pages/mltoys-light-kit-examples\", \"children\": [{\"type\": \"text\", \"value\": \"See Light Kit Examples\"}]}, {\"type\": \"text\", \"value\": \".\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_4_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/8845275070785\", \"gid://shopify/Product/8845223625025\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_4_collections", type: "list.collection_reference", value: "[\"gid://shopify/Collection/476259516737\"]" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "parts_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"Every upgrade and replacement part for the Ryder 24v All Wheel Drive Buggy. Filter by category, or use the parts diagrams to find a stock part.\"}]}]}" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "videos_title", type: "single_line_text_field", value: "See Paragon Motor/Gearboxes in Action!" }
+  ]) {
+    metafields { key }
+    userErrors { field message code }
+  }
+}
+
+# B. How-to definition: copy "id" into C. In fieldDefinitions, check whether "label" already exists (then skip C)
+#    and whether any field other than title / youtube_url is required (D would need it too).
+#    If capabilities.publishable.enabled is false, delete the "capabilities" line from each video in D.
+query HowToDefinition {
+  metaobjectDefinitionByType(type: "how_to") {
+    id
+    capabilities { publishable { enabled } }
+    fieldDefinitions { key name required type { name } }
+  }
+}
+
+# C. Adds a "Tag" text field to How-to entries. Only the vehicle page shows it (small tag on the video card).
+mutation AddHowToTagField {
+  metaobjectDefinitionUpdate(id: "PASTE_HOW_TO_DEFINITION_ID", definition: {
+    fieldDefinitions: [{ create: { key: "label", name: "Tag", type: "single_line_text_field", description: "Small tag on vehicle page video cards, e.g. the vehicle in the video." } }]
+  }) {
+    metaobjectDefinition { id fieldDefinitions { key } }
+    userErrors { field message code }
+  }
+}
+
+# D. The three videos as How-to entries. Copy the three ids from the result into E.
+mutation RyderVideos {
+  video1: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-ryder-xxl-utv" }, metaobject: {
+    capabilities: { publishable: { status: ACTIVE } }
+    fields: [
+      { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
+      { key: "youtube_url", value: "https://youtu.be/99Tfe6oO27s" }
+      { key: "label", value: "Ryder 24v XXL UTV" }
+    ]
+  }) { metaobject { id handle displayName } userErrors { field message code } }
+  video2: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-costway-jeep" }, metaobject: {
+    capabilities: { publishable: { status: ACTIVE } }
+    fields: [
+      { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
+      { key: "youtube_url", value: "https://youtu.be/WAuS815tHpw" }
+      { key: "label", value: "Costway 24v Jeep" }
+    ]
+  }) { metaobject { id handle displayName } userErrors { field message code } }
+  video3: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-awd-buggy-short" }, metaobject: {
+    capabilities: { publishable: { status: ACTIVE } }
+    fields: [
+      { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
+      { key: "youtube_url", value: "https://www.youtube.com/shorts/NuXbLDaZsx8" }
+      { key: "label", value: "24v AWD Buggy" }
+    ]
+  }) { metaobject { id handle displayName } userErrors { field message code } }
+}
+
+# E. Puts the videos on the page, in this order.
+mutation RyderSetVideos {
+  metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "videos", type: "list.metaobject_reference", value: "[\"PASTE_ID_1\", \"PASTE_ID_2\", \"PASTE_ID_3\"]" }
+  ]) {
+    metafields { key }
+    userErrors { field message code }
+  }
+}

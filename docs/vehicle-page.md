@@ -24,6 +24,8 @@ Built from Figma "Product Pages" › PDFv2 (node 45:2205). Template: `templates/
    File 14 (Dec 2026 review) reshuffles step products on all 14 Power Wheels collections: tuned motor/gearbox kits
    move to Go Faster, Light It Up gets lighting products, the Brake Reduction Module moves to Accessories.
    File 15 creates `vehicle.manufacturer` and sets "Power Wheels" on the 14 collections (Other Vehicles card subtext).
+   File 16 is the Ryder 24v All Wheel Drive Buggy, from a content-form CSV export. Videos are new How-to entries
+   (with a "Tag" field added to the How-to definition, read by the video cards as `label`).
 2. In admin, set each vehicle collection's **Theme template** to `vehicle`.
 3. Fill the collection's metafields. Anything left empty falls back to the theme editor content (the design copy).
 
