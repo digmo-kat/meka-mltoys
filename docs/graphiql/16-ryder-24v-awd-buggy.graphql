@@ -5,11 +5,9 @@
 #
 # Run in this order:
 #   A  RyderContent             page content (20 metafields). Runs on its own.
-#   B  HowToDefinition          look up the How-to definition: copy its id, check its fields.
-#                               (C reads that id from the Variables panel, so the file validates before you have it.)
-#   C  AddHowToTagField         adds a "Tag" field to How-to entries (the vehicle shown on each video card).
-#   D  RyderVideos              creates the 3 videos. Copy the 3 ids it returns.
-#   E  RyderSetVideos           paste those ids and run.
+#   B  AddHowToTagField         adds a "Tag" field to How-to entries (the vehicle shown on each video card).
+#   C  RyderVideos              creates the 3 videos. Copy the 3 ids it returns.
+#   D  RyderSetVideos           paste those ids and run.
 #
 # Left out on purpose, so these follow the template (theme editor) instead of being frozen here:
 #   - Fields whose CSV value is the template's wording: Where to Start eyebrow and title, every step eyebrow
@@ -50,25 +48,9 @@ mutation RyderContent {
   }
 }
 
-# B. Lists the store's metaobject definitions. Find the How-to one (the type vehicle.videos and product
-#    custom.how_tos point at) and send back its block: id, type, publishable, and fields.
-query HowToDefinition {
-  metaobjectDefinitions(first: 50) {
-    nodes {
-      id
-      type
-      name
-      metaobjectsCount
-      capabilities { publishable { enabled } }
-      fieldDefinitions { key name required type { name } }
-    }
-  }
-}
-
-# C. Adds a "Tag" text field to How-to entries. Only the vehicle page shows it (small tag on the video card).
-#    Put B's id in the Variables panel first: {"definitionId": "gid://shopify/MetaobjectDefinition/…"}
-mutation AddHowToTagField($definitionId: ID!) {
-  metaobjectDefinitionUpdate(id: $definitionId, definition: {
+# B. Adds a "Tag" text field to How-To Item entries (type how_to_item). Only the vehicle page shows it (small tag on the video card).
+mutation AddHowToTagField {
+  metaobjectDefinitionUpdate(id: "gid://shopify/MetaobjectDefinition/15641051457", definition: {
     fieldDefinitions: [{ create: { key: "label", name: "Tag", type: "single_line_text_field", description: "Small tag on vehicle page video cards, e.g. the vehicle in the video." } }]
   }) {
     metaobjectDefinition { id fieldDefinitions { key } }
@@ -76,9 +58,9 @@ mutation AddHowToTagField($definitionId: ID!) {
   }
 }
 
-# D. The three videos as How-to entries. Copy the three ids from the result into E.
+# C. The three videos as How-to entries. Copy the three ids from the result into D.
 mutation RyderVideos {
-  video1: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-ryder-xxl-utv" }, metaobject: {
+  video1: metaobjectUpsert(handle: { type: "how_to_item", handle: "paragon-24v-sla-ryder-xxl-utv" }, metaobject: {
     capabilities: { publishable: { status: ACTIVE } }
     fields: [
       { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
@@ -86,7 +68,7 @@ mutation RyderVideos {
       { key: "label", value: "Ryder 24v XXL UTV" }
     ]
   }) { metaobject { id handle displayName } userErrors { field message code } }
-  video2: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-costway-jeep" }, metaobject: {
+  video2: metaobjectUpsert(handle: { type: "how_to_item", handle: "paragon-24v-sla-costway-jeep" }, metaobject: {
     capabilities: { publishable: { status: ACTIVE } }
     fields: [
       { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
@@ -94,7 +76,7 @@ mutation RyderVideos {
       { key: "label", value: "Costway 24v Jeep" }
     ]
   }) { metaobject { id handle displayName } userErrors { field message code } }
-  video3: metaobjectUpsert(handle: { type: "how_to", handle: "paragon-24v-sla-awd-buggy-short" }, metaobject: {
+  video3: metaobjectUpsert(handle: { type: "how_to_item", handle: "paragon-24v-sla-awd-buggy-short" }, metaobject: {
     capabilities: { publishable: { status: ACTIVE } }
     fields: [
       { key: "title", value: "Paragon motor/gearboxes and 24v SLA Batteries" }
@@ -104,7 +86,7 @@ mutation RyderVideos {
   }) { metaobject { id handle displayName } userErrors { field message code } }
 }
 
-# E. Puts the videos on the page, in this order.
+# D. Puts the videos on the page, in this order.
 mutation RyderSetVideos {
   metafieldsSet(metafields: [
     { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "videos", type: "list.metaobject_reference", value: "[\"PASTE_ID_1\", \"PASTE_ID_2\", \"PASTE_ID_3\"]" }

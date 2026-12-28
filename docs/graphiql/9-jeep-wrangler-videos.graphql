@@ -5,7 +5,7 @@
 # Step B: paste their ids into SetJeepVideos, in the order they should show, and run it.
 
 query HowTos {
-  metaobjects(type: "how_to", first: 250, sortKey: "display_name") {
+  metaobjects(type: "how_to_item", first: 250, sortKey: "display_name") {
     nodes { id displayName youtube: field(key: "youtube_url") { value } }
   }
 }
