@@ -1,16 +1,18 @@
-# Ryder 24v All Wheel Drive Buggy (Collection 636254847297), from the content form CSV export (Dec 2026).
+# Ryder 24v All Wheel Drive Buggy (Collection 636254847297, /collections/ryder-toys-24v-all-wheel-drive-buggy),
+# from the content form CSV export (Dec 2026). The collection's title is "Ryder Toys 24v All Wheel Drive Buggy";
+# the page uses the CSV's shorter "Ryder 24v All Wheel Drive Buggy" via short_name and the titles below.
 # IDs are for the live store. Safe to re-run: metafieldsSet and metaobjectUpsert overwrite.
 #
 # Run in this order:
-#   A  RyderContent             page content (15 metafields). Runs on its own.
+#   A  RyderContent             page content (20 metafields). Runs on its own.
 #   B  HowToDefinition          look up the How-to definition: copy its id, check its fields.
 #   C  AddHowToTagField         adds a "Tag" field to How-to entries (the vehicle shown on each video card).
 #   D  RyderVideos              creates the 3 videos. Copy the 3 ids it returns.
 #   E  RyderSetVideos           paste those ids and run.
 #
 # Left out on purpose, so these follow the template (theme editor) instead of being frozen here:
-#   - Fields whose CSV value is the template's wording: short name, hero title/subtitle, Where to Start eyebrow
-#     and title, every step eyebrow and title, Step 1 text, All Parts eyebrow/title, Overview title, FAQ title.
+#   - Fields whose CSV value is the template's wording: Where to Start eyebrow and title, every step eyebrow
+#     and title, Step 1 text, All Parts eyebrow (uses short_name). Overview title (section hidden for now).
 #   - Step 1 eyebrow "Better Motors" and Step 4 text: the form's old defaults. The template now says
 #     "Better Motors and Gearboxes" and has the updated Accessories text.
 #   - Helpful Guides: the CSV's three articles and tags are the template's defaults, so nothing to set.
@@ -21,6 +23,11 @@
 # A. Page content
 mutation RyderContent {
   metafieldsSet(metafields: [
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "short_name", type: "single_line_text_field", value: "Ryder 24v All Wheel Drive Buggy" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "hero_title", type: "single_line_text_field", value: "Ryder 24v All Wheel Drive Buggy Upgraded Parts" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "hero_subtitle", type: "single_line_text_field", value: "How to Make a Ryder 24v All Wheel Drive Buggy Better, Faster, and Last Longer" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "parts_title", type: "single_line_text_field", value: "All Ryder 24v All Wheel Drive Buggy Parts" },
+    { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "faq_title", type: "single_line_text_field", value: "Ryder 24v All Wheel Drive Buggy FAQs" },
     { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "hero_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"The Ryder 24v All Wheel Drive Buggy is one of the easiest ride-ons to fix and upgrade. Give it longer run time, tougher motors and gearboxes, lights, or more speed, and find the stock parts to repair anything that breaks.\"}]}]}" },
     { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "intro_text", type: "rich_text_field", value: "{\"type\": \"root\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"value\": \"By far the most popular upgrade for this vehicle is the Paragon Motor Gearboxes combined with the Titan Speed Control. Be sure to get the 35 amp break when you do this high speed upgrade. For added performance and run time switch to our 12v 9a batteries!\"}]}]}" },
     { ownerId: "gid://shopify/Collection/636254847297", namespace: "vehicle", key: "step_1_cards", type: "list.product_reference", value: "[\"gid://shopify/Product/15429885296961\", \"gid://shopify/Product/10046299144513\"]" },
