@@ -50,14 +50,18 @@ mutation RyderContent {
   }
 }
 
-# B. How-to definition: copy "id" into C. In fieldDefinitions, check whether "label" already exists (then skip C)
-#    and whether any field other than title / youtube_url is required (D would need it too).
-#    If capabilities.publishable.enabled is false, delete the "capabilities" line from each video in D.
+# B. Lists the store's metaobject definitions. Find the How-to one (the type vehicle.videos and product
+#    custom.how_tos point at) and send back its block: id, type, publishable, and fields.
 query HowToDefinition {
-  metaobjectDefinitionByType(type: "how_to") {
-    id
-    capabilities { publishable { enabled } }
-    fieldDefinitions { key name required type { name } }
+  metaobjectDefinitions(first: 50) {
+    nodes {
+      id
+      type
+      name
+      metaobjectsCount
+      capabilities { publishable { enabled } }
+      fieldDefinitions { key name required type { name } }
+    }
   }
 }
 
